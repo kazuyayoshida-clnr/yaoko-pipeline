@@ -52,6 +52,7 @@ def _build_status(units: dict, applied_version: int, device: dict | None = None)
             name: {
                 "temperature":        unit.get("銅管部温度"),
                 "intake_temperature": unit.get("吸気部温度"),
+                "intake_estimated":   bool(unit.get("吸気推定")),
                 "mode":               unit["mode"],
                 "relay_actual":       "ON" if unit["relay_state"] else "OFF",
                 "sensor_ok":          (unit.get("銅管部温度") is not None

@@ -14,7 +14,11 @@ def _read_sysfs(device_id: str) -> float | None:
             lines = f.readlines()
         if not lines[0].strip().endswith("YES"):
             return None
-        return float(lines[1].strip().split("t=")[1]) / 1000.0
+        temp = float(lines[1].strip().split("t=")[1]) / 1000.0
+        # DS18B20 のエラー値（85.0 = 電源投入直後/通信不良、-127 = 読み取り失敗）は捨てる
+        if temp in (85.0, -127.0):
+            return None
+        return temp
     except (IndexError, ValueError):
         return None
 

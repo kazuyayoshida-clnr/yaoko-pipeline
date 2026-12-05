@@ -9,8 +9,9 @@
 #   - 銅管（配管）センサ 8 個は 2026-12-05 時点で認識・計測できている。
 #   - 吸気口センサ 8 個の ID は旧 sensor_config.json の値（Arduino で実測した ROM を変換したもの）。
 #     2026-12-05 時点で Linux の 1-Wire バス上に見えていない（旧システムは吸気温度を模擬値で代用）。
-#     未接続でも読み取りが None になるだけで動作に影響はない。接続後に ID を再確認すること。
-#   - 外気温センサはない（"気温" は常に None）。
+#     1-Wire バス2（GPIO26）で通信エラー（不正な ROM ID が見える）。プルアップ・配線の確認が必要。
+#   - 外気温センサはない。外気温・湿度は Open-Meteo から取得（data_config.AIR_TEMP_SOURCE）。
+#   - 吸気部温度は "吸気推定": True のユニットで推定値を使う（status.json の intake_estimated で判別）。
 #   - ベイシア版で LED に使っている GPIO25 / GPIO27 は、ヤオコーでは電磁弁（AC-07 / AC-03）。
 #     LED は config/data_config.py の LED_GPIO で無効化している。
 #
@@ -31,6 +32,9 @@ UNITS = {
         "mode":           None,
         "manual_command": "OFF",
         "control_sensor": "銅管部温度",
+        # 吸気センサ未計測のため吸気部温度を推定する（tools/intake_estimator.py）。
+        # 吸気センサが計測できるようになったら False にする。
+        "吸気推定":     True,
         "銅管部温度":   None,
         "吸気部温度":   None,
         "relay_state": False,
@@ -47,6 +51,9 @@ UNITS = {
         "mode":           None,
         "manual_command": "OFF",
         "control_sensor": "銅管部温度",
+        # 吸気センサ未計測のため吸気部温度を推定する（tools/intake_estimator.py）。
+        # 吸気センサが計測できるようになったら False にする。
+        "吸気推定":     True,
         "銅管部温度":   None,
         "吸気部温度":   None,
         "relay_state": False,
@@ -63,6 +70,9 @@ UNITS = {
         "mode":           None,
         "manual_command": "OFF",
         "control_sensor": "銅管部温度",
+        # 吸気センサ未計測のため吸気部温度を推定する（tools/intake_estimator.py）。
+        # 吸気センサが計測できるようになったら False にする。
+        "吸気推定":     True,
         "銅管部温度":   None,
         "吸気部温度":   None,
         "relay_state": False,
@@ -79,6 +89,9 @@ UNITS = {
         "mode":           None,
         "manual_command": "OFF",
         "control_sensor": "銅管部温度",
+        # 吸気センサ未計測のため吸気部温度を推定する（tools/intake_estimator.py）。
+        # 吸気センサが計測できるようになったら False にする。
+        "吸気推定":     True,
         "銅管部温度":   None,
         "吸気部温度":   None,
         "relay_state": False,
@@ -95,6 +108,9 @@ UNITS = {
         "mode":           None,
         "manual_command": "OFF",
         "control_sensor": "銅管部温度",
+        # 吸気センサ未計測のため吸気部温度を推定する（tools/intake_estimator.py）。
+        # 吸気センサが計測できるようになったら False にする。
+        "吸気推定":     True,
         "銅管部温度":   None,
         "吸気部温度":   None,
         "relay_state": False,
@@ -111,6 +127,9 @@ UNITS = {
         "mode":           None,
         "manual_command": "OFF",
         "control_sensor": "銅管部温度",
+        # 吸気センサ未計測のため吸気部温度を推定する（tools/intake_estimator.py）。
+        # 吸気センサが計測できるようになったら False にする。
+        "吸気推定":     True,
         "銅管部温度":   None,
         "吸気部温度":   None,
         "relay_state": False,
@@ -127,6 +146,9 @@ UNITS = {
         "mode":           None,
         "manual_command": "OFF",
         "control_sensor": "銅管部温度",
+        # 吸気センサ未計測のため吸気部温度を推定する（tools/intake_estimator.py）。
+        # 吸気センサが計測できるようになったら False にする。
+        "吸気推定":     True,
         "銅管部温度":   None,
         "吸気部温度":   None,
         "relay_state": False,
@@ -143,6 +165,9 @@ UNITS = {
         "mode":           None,
         "manual_command": "OFF",
         "control_sensor": "銅管部温度",
+        # 吸気センサ未計測のため吸気部温度を推定する（tools/intake_estimator.py）。
+        # 吸気センサが計測できるようになったら False にする。
+        "吸気推定":     True,
         "銅管部温度":   None,
         "吸気部温度":   None,
         "relay_state": False,

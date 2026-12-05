@@ -9,3 +9,9 @@ DATA_PUSH_INTERVAL    = 3600   # CSV git push間隔（秒）          本番: 36
 # ベイシア版の値: DAEMON_LED_GPIO = 25, API_LED_GPIO = 27
 DAEMON_LED_GPIO = None
 API_LED_GPIO    = None
+
+# 店舗の位置（外気温・湿度を Open-Meteo から取得する）ヤオコー小平廻田店付近
+SITE_LATITUDE   = 35.745
+SITE_LONGITUDE  = 139.465
+# 外気温の取得元: "sensor"（G ユニットの "気温" センサ）/ "open-meteo"
+AIR_TEMP_SOURCE = "open-meteo"

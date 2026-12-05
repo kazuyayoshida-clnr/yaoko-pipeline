@@ -11,6 +11,9 @@ from config.data_config import (
     DAEMON_LED_GPIO, API_LED_GPIO,
 )
 from tools.read_temp_sensor import read_temp_sensor
+from tools.intake_estimator import IntakeEstimator
+from tools.fetch_weather import get_weather
+from config.data_config import AIR_TEMP_SOURCE
 from tools.write_relay_module import write_relay_module
 from tools.write_csv import append_csv
 from tools.fetch_process_config import fetch_process_config
@@ -164,7 +167,12 @@ def setup():
     if DAEMON_LED_GPIO is not None:
         GPIO.setup(DAEMON_LED_GPIO, GPIO.OUT, initial=GPIO.LOW)
         GPIO.output(DAEMON_LED_GPIO, True)
-    log("GPIO セットアップ完了")
+    # 全リレーを OFF で初期化してから設定を適用する
+    # （自動モードのユニットは閾値を超えるまで書き込まれず、起動直後のピン状態が不定になるため）
+    for unit in UNITS.values():
+        write_relay_module(unit["relay_gpio"], False)
+        unit["relay_state"] = False
+    log("GPIO セットアップ完了（全リレー OFF）")
     load_process_config()
 
 
@@ -172,15 +180,29 @@ def setup():
 # センサ・制御
 # ---------------------------------------------------------------------------
 
+_estimators = {name: IntakeEstimator(name) for name, u in UNITS.items() if u.get("吸気推定")}
+
+
 def temp_sensor() -> list[dict]:
     log("----温度センサ----")
     results = []
+    t_out, rh = (get_weather() if AIR_TEMP_SOURCE == "open-meteo" or _estimators
+                 else (None, None))
+    if AIR_TEMP_SOURCE == "open-meteo":
+        UNITS["G"]["気温"] = t_out   # CSV / status.json は G の "気温" を外気温として扱う
     for unit_name, unit in UNITS.items():
         for r in read_temp_sensor(unit["sensors"]):
+            if r["role"] == "吸気部温度" and unit_name in _estimators:
+                continue
+            if r["role"] == "気温" and AIR_TEMP_SOURCE == "open-meteo":
+                continue
             unit[r["role"]] = r["temp"]
             temp_str = f"{r['temp']:.3f} C" if r["temp"] is not None else "読み取り失敗"
             log(f"  ユニット{unit_name}  {r['name']:12s}  {r['role']}  {temp_str}")
             results.append(r)
+        if unit_name in _estimators:
+            unit["吸気部温度"] = _estimators[unit_name].update(
+                unit.get("銅管部温度"), t_out, rh, unit["relay_state"], time.time())
     return results
 
 
