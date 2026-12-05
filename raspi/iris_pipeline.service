@@ -9,6 +9,8 @@ User=iris
 WorkingDirectory=/home/iris/yaoko-pipeline/raspi
 # .venv/bin/python を直接指定することで仮想環境を使用する（source activate 相当）
 Environment="VIRTUAL_ENV=/home/iris/yaoko-pipeline/.venv"
+# print() を即座に journal へ出す（バッファされるとログが数分遅れる）
+Environment="PYTHONUNBUFFERED=1"
 Environment="PATH=/home/iris/yaoko-pipeline/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 ExecStart=/home/iris/yaoko-pipeline/.venv/bin/python main.py
 Restart=always
