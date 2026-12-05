@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "units": {
     "A": {
       "label": "AC-01",
@@ -21,7 +21,7 @@
       "label": "AC-03",
       "temp_on": 50,
       "temp_off": 32,
-      "mode": "auto",
+      "mode": "manual",
       "manual_command": "OFF",
       "control_sensor": "銅管部温度"
     },
