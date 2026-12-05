@@ -206,6 +206,12 @@ def git_push_data() -> bool:
         _lock.release()
 
 
+def is_running() -> bool:
+    """CSV push 実行中か。実行中に status.json を更新するとリモートが進み push が拒否されるため、
+    main.py はこの間 status push を見送る（2026-12-05 ヤオコー過去データ復旧時に発生）。"""
+    return _lock.locked()
+
+
 def git_push_data_async() -> bool:
     """
     別スレッドで git_push_data を実行する。

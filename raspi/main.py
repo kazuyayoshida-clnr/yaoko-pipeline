@@ -299,7 +299,9 @@ def main():
                 record_csv()
 
             # ④ status.json 更新（STATUS_PUSH_INTERVAL）
-            if now - last_status_push >= STATUS_PUSH_INTERVAL:
+            if now - last_status_push >= STATUS_PUSH_INTERVAL and data_push.is_running():
+                pass  # CSV push 中は見送る（リモートが進むと push が拒否されるため）
+            elif now - last_status_push >= STATUS_PUSH_INTERVAL:
                 last_status_push = now
                 log("----status push----")
                 start_api_led()
