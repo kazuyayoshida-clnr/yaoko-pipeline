@@ -8,6 +8,7 @@ from config.units import UNITS
 from config.data_config import (
     CONTROL_INTERVAL, CONFIG_POLL_INTERVAL, RECORD_INTERVAL,
     STATUS_PUSH_INTERVAL, DATA_PUSH_INTERVAL,
+    DAEMON_LED_GPIO, API_LED_GPIO,
 )
 from tools.read_temp_sensor import read_temp_sensor
 from tools.write_relay_module import write_relay_module
@@ -19,8 +20,6 @@ from tools import git_push_data as data_push
 _PROCESS_CONFIG_PATH = os.path.join(os.path.dirname(__file__), "config/process_config.json")
 _DATA_DIR            = os.path.join(os.path.dirname(__file__), "../data")
 
-DAEMON_LED_GPIO = 25
-API_LED_GPIO    = 27
 
 _applied_version: int       = 0
 _pending_config:  dict | None = None
@@ -50,7 +49,7 @@ def _blink_worker(stop_event: threading.Event):
 
 def start_api_led():
     global _api_led_stop
-    if _api_led_stop is not None:
+    if API_LED_GPIO is None or _api_led_stop is not None:
         return
     _api_led_stop = threading.Event()
     threading.Thread(target=_blink_worker, args=(_api_led_stop,), daemon=True).start()
@@ -122,7 +121,7 @@ def load_process_config():
     config = fetch_process_config()
     source = "GitHub"
     if config is None:
-        with open(_PROCESS_CONFIG_PATH) as f:
+        with open(_PROCESS_CONFIG_PATH, encoding="utf-8") as f:
             config = json.load(f)
         source = "ローカル"
     log(f"起動時 config ({source}) v{config.get('version')} を適用")
@@ -146,11 +145,13 @@ def check_and_apply_config():
 
 def cleanup():
     stop_api_led()
-    try:
-        GPIO.output(DAEMON_LED_GPIO, False)
-        GPIO.output(API_LED_GPIO, False)
-    except RuntimeError:
-        pass
+    for pin in (DAEMON_LED_GPIO, API_LED_GPIO):
+        if pin is None:
+            continue
+        try:
+            GPIO.output(pin, False)
+        except RuntimeError:
+            pass
     GPIO.cleanup()
     log("GPIO クリーンアップ完了")
 
@@ -158,9 +159,11 @@ def cleanup():
 def setup():
     cleanup()
     GPIO.setmode(GPIO.BCM)
-    GPIO.setup(DAEMON_LED_GPIO, GPIO.OUT, initial=GPIO.LOW)
-    GPIO.setup(API_LED_GPIO,    GPIO.OUT, initial=GPIO.LOW)
-    GPIO.output(DAEMON_LED_GPIO, True)
+    if API_LED_GPIO is not None:
+        GPIO.setup(API_LED_GPIO, GPIO.OUT, initial=GPIO.LOW)
+    if DAEMON_LED_GPIO is not None:
+        GPIO.setup(DAEMON_LED_GPIO, GPIO.OUT, initial=GPIO.LOW)
+        GPIO.output(DAEMON_LED_GPIO, True)
     log("GPIO セットアップ完了")
     load_process_config()
 

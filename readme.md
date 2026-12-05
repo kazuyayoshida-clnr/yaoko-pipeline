@@ -8,40 +8,33 @@
 銅管と空気の吸気部分の2か所に配置して温度を測定する。
 電磁弁の制御に使用する値はwebアプリ側で切り替えれるようにする。
 
-# 配線
+# 配線（ヤオコー）
+旧システム（Cloudflare 版 `/home/iris/iris_new/main.py`）から移植。ユニット A〜H = 旧 AC-01〜AC-08。
+
 ## 温度センサ(DS18B20)
-GPIO04=sensor_A1,sensor_A2
-GPIO05=sensor_B1,sensor_B2
-GPIO06=sensor_C1,sensor_C2
+1-Wire バス 2 本（`dtoverlay=w1-gpio,gpiopin=4` / `gpiopin=26`）。センサは ID で識別する（[units.py](raspi/config/units.py)）。
+- 銅管（配管）センサ 8 個：認識済み
+- 吸気口センサ 8 個：ID は登録済みだが 2026-12-05 時点で未認識（旧システムは模擬値で代用していた）
+- 外気温センサ：なし
 
-GPIO12=sensor_D1,sensor_D2
-GPIO13=sensor_E1,sensor_E2
-GPIO16=sensor_F1,sensor_F2
+## 電磁弁リレー
+| ユニット | 旧ID | GPIO |
+|---|---|---|
+| A | AC-01 | 17 |
+| B | AC-02 | 18 |
+| C | AC-03 | 27 |
+| D | AC-04 | 22 |
+| E | AC-05 | 23 |
+| F | AC-06 | 24 |
+| G | AC-07 | 25 |
+| H | AC-08 | 5 |
 
-GPIO17=sensor_G1,sensor_G2
-GPIO18=sensor_H1,sensor_H2
-GPIO19=sensor_I1,sensor_I2
+HIGH = 開（ミスト噴射）。
 
-GPIO20=sensor_J1,sensor_J2
-GPIO21=sensor_K1,sensor_K2
-GPIO26=sensor_L1,sensor_L2
-## 電磁バルブ(12V)
-リレーモジュールに接続(8つ)
-## リレーモジュール(リレー*8)
-GPIO07=relay_A
-GPIO08=relay_B
-GPIO09=relay_C
-GPIO10=relay_D
-GPIO11=relay_E
-GPIO22=relay_F
-GPIO23=relay_G
-GPIO24=relay_H
-## LED
-GPIO25=DAEMON_LED
-GPIO27=API_LED
-GPIO14=NETWORK_LED
-## SW
-GPIO15=Reset_SW
+## LED / リセット SW
+なし。ベイシア版で LED に使う GPIO25 / 27 はヤオコーでは電磁弁のため、
+[data_config.py](raspi/config/data_config.py) の `DAEMON_LED_GPIO` / `API_LED_GPIO` を `None` にしている。
+**`iris_system.service`（GPIO14 LED / GPIO15 リセット SW）はヤオコーでは登録しないこと。**
 
 # webアプリ
 githubPagesをもちいて、ラズパイ側のッデータの受け取りや設定の書き換えなどを行う。APIを使用してユーザーが任意のタイミングでリクエストができるようにする。常時通信は行わない。
@@ -150,7 +143,7 @@ sudo visudo
 ```
 以下の行を末尾に追加して保存：
 ```
-pi ALL=(ALL) NOPASSWD: /sbin/reboot
+iris ALL=(ALL) NOPASSWD: /sbin/reboot
 ```
 
 ### 初回登録

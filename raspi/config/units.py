@@ -1,59 +1,29 @@
-# TODO(yaoko): 以下はベイシアの配線・センサIDのまま。ヤオコの実機に合わせて作り直すこと。
-#   ヤオコ実機: DS18B20 x8（1-Wire: GPIO4 / GPIO26）、ユニット AC-01〜AC-08
-# 空調機ユニット定義
+# 空調機ユニット定義（ヤオコー）
 #
-# ハードウェア設定（固定値・変更時はコード編集が必要）
-#   relay_gpio     : 電磁弁を制御するリレーの GPIO ピン番号
-#   sensor_gpio    : 温度センサが接続されている GPIO ピン番号
-#   sensors        : センサのデバイスID・名称・役割リスト
+# 旧システム（/home/iris/iris_new/main.py, /home/iris/sensor_config.json）から移植。
+#   ユニット A〜H = 旧 AC-01〜AC-08
+#   電磁弁リレー GPIO : AC-01..08 = 17, 18, 27, 22, 23, 24, 25, 5
+#   温度センサ DS18B20 : 1-Wire（GPIO4 / GPIO26 の 2 バス）。ID で読むため GPIO 番号は参照しない。
 #
-# 運転設定（起動時に process_config.json から反映・実行中も再ロード可）
-#   temp_on        : この温度を超えたら電磁弁を開く（ミスト噴射開始）
-#   temp_off       : この温度を下回ったら電磁弁を閉じる（ミスト停止）
-#   label          : Web 表示名（自由記述、変更時は process_config.json を編集）
-#   mode           : 制御モード
-#                      "auto"   … temp_on/temp_off に基づいて電磁弁を自動制御
-#                      "manual" … Web から直接 ON/OFF を指示、自動制御は無効
-#   manual_command : 手動モード時の指示値 "ON" / "OFF"
-#   control_sensor : 自動制御で閾値比較に使うセンサ
-#                      "銅管部温度" / "吸気部温度"
+# 注意:
+#   - 銅管（配管）センサ 8 個は 2026-12-05 時点で認識・計測できている。
+#   - 吸気口センサ 8 個の ID は旧 sensor_config.json の値（Arduino で実測した ROM を変換したもの）。
+#     2026-12-05 時点で Linux の 1-Wire バス上に見えていない（旧システムは吸気温度を模擬値で代用）。
+#     未接続でも読み取りが None になるだけで動作に影響はない。接続後に ID を再確認すること。
+#   - 外気温センサはない（"気温" は常に None）。
+#   - ベイシア版で LED に使っている GPIO25 / GPIO27 は、ヤオコーでは電磁弁（AC-07 / AC-03）。
+#     LED は config/data_config.py の LED_GPIO で無効化している。
 #
-# 現在値・状態（実行時に更新）
-#   銅管部温度  : 銅管センサの最新温度（float or None）A-D のみ
-#   吸気部温度  : 吸気センサの最新温度（float or None）
-#   気温        : 外気温（float or None）G ユニットの sensor_G1 が計測・全ユニット共有
-#   relay_state : リレーの現在状態（True=ON / False=OFF）
-#
-# E-H は銅管センサなし。制御センサは "吸気部温度" / "気温" のどちらかを選択する。
-# 気温は sensor_G1 が計測。E/F/H で "気温" を制御センサに選んだ場合も G の値を参照する。
+# 各項目の意味はベイシア版と同じ:
+#   relay_gpio / sensors（ハードウェア）、label・temp_on・temp_off・mode・manual_command・
+#   control_sensor（process_config.json から反映）、銅管部温度・吸気部温度・relay_state（実行時）
 
 UNITS = {
-    "A": {
-        # ハードウェア設定
-        "relay_gpio":  7,
-        "sensor_gpio": 5,
+    "A": {  # 旧 AC-01
+        "relay_gpio":  17,
         "sensors": [
-            {"id": "28-000000caafe7", "name": "sensor_A1", "role": "銅管部温度"},
-            {"id": "28-000000cb4364", "name": "sensor_A2", "role": "吸気部温度"},
-        ],
-        # 運転設定（process_config.json から反映）
-        "label":          "",
-        "temp_on":        None,
-        "temp_off":       None,
-        "mode":           None,
-        "manual_command": "OFF",
-        "control_sensor": "銅管部温度",
-        # 現在値・状態（実行時に更新）
-        "銅管部温度":   None,
-        "吸気部温度":   None,
-        "relay_state": False,
-    },
-    "B": {
-        "relay_gpio":  8,
-        "sensor_gpio": 6,
-        "sensors": [
-            {"id": "28-000000cb9b44", "name": "sensor_B1", "role": "銅管部温度"},
-            {"id": "28-000000c8d3db", "name": "sensor_B2", "role": "吸気部温度"},
+            {"id": "28-000000017937", "name": "AC-01_PIPE", "role": "銅管部温度"},
+            {"id": "28-000000c953c9", "name": "AC-01_AIR",  "role": "吸気部温度"},
         ],
         "label":          "",
         "temp_on":        None,
@@ -65,12 +35,11 @@ UNITS = {
         "吸気部温度":   None,
         "relay_state": False,
     },
-    "C": {
-        "relay_gpio":  9,
-        "sensor_gpio": 12,
+    "B": {  # 旧 AC-02
+        "relay_gpio":  18,
         "sensors": [
-            {"id": "28-000000c8fb2f", "name": "sensor_C1", "role": "銅管部温度"},
-            {"id": "28-000000cb8154", "name": "sensor_C2", "role": "吸気部温度"},
+            {"id": "28-00000025e6b9", "name": "AC-02_PIPE", "role": "銅管部温度"},
+            {"id": "28-000000c8f40b", "name": "AC-02_AIR",  "role": "吸気部温度"},
         ],
         "label":          "",
         "temp_on":        None,
@@ -82,12 +51,11 @@ UNITS = {
         "吸気部温度":   None,
         "relay_state": False,
     },
-    "D": {
-        "relay_gpio":  10,
-        "sensor_gpio": 13,
+    "C": {  # 旧 AC-03
+        "relay_gpio":  27,
         "sensors": [
-            {"id": "28-000000c9f0d5", "name": "sensor_D1", "role": "銅管部温度"},
-            {"id": "28-000000c9ac5f", "name": "sensor_D2", "role": "吸気部温度"},
+            {"id": "28-00000000e032", "name": "AC-03_PIPE", "role": "銅管部温度"},
+            {"id": "28-00000000f6ff", "name": "AC-03_AIR",  "role": "吸気部温度"},
         ],
         "label":          "",
         "temp_on":        None,
@@ -99,69 +67,82 @@ UNITS = {
         "吸気部温度":   None,
         "relay_state": False,
     },
-    # E-H: 銅管センサなし。吸気センサのみ（配線変更後）
-    "E": {
-        "relay_gpio":  11,
-        "sensor_gpio": 16,
-        "sensors": [
-            {"id": "28-000000c98317", "name": "sensor_E1", "role": "吸気部温度"},
-        ],
-        "label":          "",
-        "temp_on":        None,
-        "temp_off":       None,
-        "mode":           None,
-        "manual_command": "OFF",
-        "control_sensor": "吸気部温度",
-        "銅管部温度":   None,
-        "吸気部温度":   None,
-        "relay_state": False,
-    },
-    "F": {
+    "D": {  # 旧 AC-04
         "relay_gpio":  22,
-        "sensor_gpio": 16,
         "sensors": [
-            {"id": "28-000000ca859a", "name": "sensor_E2", "role": "吸気部温度"},
+            {"id": "28-0000002241f3", "name": "AC-04_PIPE", "role": "銅管部温度"},
+            {"id": "28-000000233561", "name": "AC-04_AIR",  "role": "吸気部温度"},
         ],
         "label":          "",
         "temp_on":        None,
         "temp_off":       None,
         "mode":           None,
         "manual_command": "OFF",
-        "control_sensor": "吸気部温度",
+        "control_sensor": "銅管部温度",
         "銅管部温度":   None,
         "吸気部温度":   None,
         "relay_state": False,
     },
-    "G": {
+    "E": {  # 旧 AC-05
         "relay_gpio":  23,
-        "sensor_gpio": 17,
         "sensors": [
-            {"id": "28-000000cc7387", "name": "sensor_F1", "role": "吸気部温度"},
-            {"id": "28-000000cc32ac", "name": "sensor_G1", "role": "気温"},
+            {"id": "28-00000025fc1e", "name": "AC-05_PIPE", "role": "銅管部温度"},
+            {"id": "28-0000002630fc", "name": "AC-05_AIR",  "role": "吸気部温度"},
         ],
         "label":          "",
         "temp_on":        None,
         "temp_off":       None,
         "mode":           None,
         "manual_command": "OFF",
-        "control_sensor": "吸気部温度",
+        "control_sensor": "銅管部温度",
         "銅管部温度":   None,
         "吸気部温度":   None,
-        "気温":         None,
         "relay_state": False,
     },
-    "H": {
+    "F": {  # 旧 AC-06
         "relay_gpio":  24,
-        "sensor_gpio": 17,
         "sensors": [
-            {"id": "28-000000cc64ca", "name": "sensor_F2", "role": "吸気部温度"},
+            {"id": "28-000000010eb9", "name": "AC-06_PIPE", "role": "銅管部温度"},
+            {"id": "28-000000261e55", "name": "AC-06_AIR",  "role": "吸気部温度"},
         ],
         "label":          "",
         "temp_on":        None,
         "temp_off":       None,
         "mode":           None,
         "manual_command": "OFF",
-        "control_sensor": "吸気部温度",
+        "control_sensor": "銅管部温度",
+        "銅管部温度":   None,
+        "吸気部温度":   None,
+        "relay_state": False,
+    },
+    "G": {  # 旧 AC-07
+        "relay_gpio":  25,
+        "sensors": [
+            {"id": "28-00000025eec1", "name": "AC-07_PIPE", "role": "銅管部温度"},
+            {"id": "28-00000025d8b3", "name": "AC-07_AIR",  "role": "吸気部温度"},
+        ],
+        "label":          "",
+        "temp_on":        None,
+        "temp_off":       None,
+        "mode":           None,
+        "manual_command": "OFF",
+        "control_sensor": "銅管部温度",
+        "銅管部温度":   None,
+        "吸気部温度":   None,
+        "relay_state": False,
+    },
+    "H": {  # 旧 AC-08
+        "relay_gpio":  5,
+        "sensors": [
+            {"id": "28-000000227c92", "name": "AC-08_PIPE", "role": "銅管部温度"},
+            {"id": "28-000000c8fdd8", "name": "AC-08_AIR",  "role": "吸気部温度"},
+        ],
+        "label":          "",
+        "temp_on":        None,
+        "temp_off":       None,
+        "mode":           None,
+        "manual_command": "OFF",
+        "control_sensor": "銅管部温度",
         "銅管部温度":   None,
         "吸気部温度":   None,
         "relay_state": False,

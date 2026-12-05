@@ -2,15 +2,15 @@
   "version": 1,
   "units": {
     "A": {
-      "label": "ユニットA",
+      "label": "AC-01",
       "temp_on": 22,
       "temp_off": 21.9,
       "mode": "manual",
       "manual_command": "OFF",
-      "control_sensor": "吸気部温度"
+      "control_sensor": "銅管部温度"
     },
     "B": {
-      "label": "ユニットB",
+      "label": "AC-02",
       "temp_on": 23,
       "temp_off": 22.9,
       "mode": "manual",
@@ -18,7 +18,7 @@
       "control_sensor": "銅管部温度"
     },
     "C": {
-      "label": "ユニットC",
+      "label": "AC-03",
       "temp_on": 22.5,
       "temp_off": 22.4,
       "mode": "manual",
@@ -26,7 +26,7 @@
       "control_sensor": "銅管部温度"
     },
     "D": {
-      "label": "ユニットD",
+      "label": "AC-04",
       "temp_on": 24,
       "temp_off": 23.9,
       "mode": "manual",
@@ -34,36 +34,36 @@
       "control_sensor": "銅管部温度"
     },
     "E": {
-      "label": "ユニットE",
+      "label": "AC-05",
       "temp_on": 24.5,
       "temp_off": 24.4,
       "mode": "manual",
       "manual_command": "OFF",
-      "control_sensor": "吸気部温度"
+      "control_sensor": "銅管部温度"
     },
     "F": {
-      "label": "ユニットF",
+      "label": "AC-06",
       "temp_on": 25,
       "temp_off": 24,
       "mode": "manual",
       "manual_command": "OFF",
-      "control_sensor": "吸気部温度"
+      "control_sensor": "銅管部温度"
     },
     "G": {
-      "label": "ユニットG",
+      "label": "AC-07",
       "temp_on": 25,
       "temp_off": 24,
       "mode": "manual",
       "manual_command": "OFF",
-      "control_sensor": "吸気部温度"
+      "control_sensor": "銅管部温度"
     },
     "H": {
-      "label": "ユニットH",
+      "label": "AC-08",
       "temp_on": 25,
       "temp_off": 24,
       "mode": "manual",
       "manual_command": "OFF",
-      "control_sensor": "吸気部温度"
+      "control_sensor": "銅管部温度"
     }
   }
 }

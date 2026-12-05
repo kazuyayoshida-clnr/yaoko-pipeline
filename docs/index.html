@@ -297,7 +297,7 @@
   </div>
 
   <!-- フロアマップ -->
-  <div class="card">
+  <div class="card" id="floorMapCard">
     <h2>フロアマップ</h2>
     <div class="fm-wrap">
       <svg id="floorMap" viewBox="0 0 767 520" xmlns="http://www.w3.org/2000/svg">
@@ -380,6 +380,13 @@
     const STATUS_API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/data/status.json`;
     const DATA_API   = `https://api.github.com/repos/${OWNER}/${REPO}/contents/data`;
     const UNITS      = ['A','B','C','D','E','F','G','H'];
+
+    // 店舗ごとのハードウェア差分（ベイシア版との違いはここだけで吸収する）
+    const SITE = {
+      noCopperUnits: [],     // 銅管センサがないユニット（ベイシア: E〜H）
+      airTempUnit:   null,   // 外気温センサを持つユニット（ベイシア: 'G'）
+      showFloorMap:  false,  // フロアマップ（ヤオコーのレイアウトは未作成）
+    };
     const ONLINE_MS  = 2 * 60 * 1000;
 
     // ===================================================================
@@ -479,7 +486,7 @@
         const uCfg   = config?.units?.[u];
         const isOn   = uSt?.relay_actual === 'ON';
         const isAuto = uCfg?.mode === 'auto';
-        const isEx   = ['E', 'F', 'G', 'H'].includes(u);
+        const isEx   = SITE.noCopperUnits.includes(u);
         const isWide = p.h <= 50;
 
         let bg, fg, border;
@@ -520,7 +527,7 @@
         if (isOnline && uSt) {
           if (!isEx) lines.push(`銅管: ${fmtTemp(uSt.temperature)}℃`);
           lines.push(`吸気: ${fmtTemp(uSt.intake_temperature)}℃`);
-          if (u === 'G') lines.push(`気温: ${fmtTemp(status?.air_temperature)}℃`);
+          if (u === SITE.airTempUnit) lines.push(`気温: ${fmtTemp(status?.air_temperature)}℃`);
         }
         grp.appendChild(mkEl('title', {}, lines.join('\n')));
 
@@ -638,6 +645,7 @@
     }
 
     function renderStatus(status) {
+      if (!SITE.showFloorMap) document.getElementById('floorMapCard').style.display = 'none';
       if (!status) {
         document.getElementById('onlineDot').className     = 'dot offline';
         document.getElementById('onlineText').textContent  = 'オフライン（未取得）';
@@ -678,7 +686,7 @@
         const intake   = fmtTemp(_currentStatus?.units?.[u]?.intake_temperature);
         const ctrl     = cfg.control_sensor || '銅管部温度';
         const label    = cfg.label || u;
-        const isEx     = ['E','F','G','H'].includes(u);
+        const isEx     = SITE.noCopperUnits.includes(u);
         const sensorOpts = isEx
           ? `<option value="吸気部温度" ${ctrl==='吸気部温度'?'selected':''}>吸気部</option>
              <option value="気温" ${ctrl==='気温'?'selected':''}>気温</option>`
@@ -715,10 +723,10 @@
         const copper  = fmtTemp(_currentStatus?.units?.[u]?.temperature);
         const intake  = fmtTemp(_currentStatus?.units?.[u]?.intake_temperature);
         const airTemp = fmtTemp(_currentStatus?.air_temperature);
-        const isEx    = ['E','F','G','H'].includes(u);
+        const isEx    = SITE.noCopperUnits.includes(u);
 
         let tempsHtml;
-        if (u === 'G') {
+        if (u === SITE.airTempUnit) {
           tempsHtml = `<div class="uc-temps">
             <span>吸気 <b id="vi_${u}">${intake}</b>℃</span>
             <span>気温 <b id="vk_${u}">${airTemp}</b>℃</span>
