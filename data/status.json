@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T23:02:13+09:00",
+  "updated_at": "2026-12-05T23:02:23+09:00",
   "device": {
     "applied_config_version": 12,
     "started_at": "2026-12-05T23:00:24+09:00",
@@ -7,22 +7,22 @@
     "data_push": {
       "last_attempt_at": "2026-12-05T23:00:35+09:00",
       "last_success_at": null,
-      "last_error": null,
-      "consecutive_failures": 0
+      "last_error": "uyayoshida-clnr/yaoko-pipeline.git\n ! [remote rejected] HEAD -> main (cannot lock ref 'refs/heads/main': is at 1c16e8e74d07240019a474d2f7a4570e548ee7de but expected 69f4dc61050f33cb0e0ce41aeefeba87d37f3662)\nerror: failed to push some refs to 'https://github.com/kazuyayoshida-clnr/yaoko-pipeline.git'",
+      "consecutive_failures": 1
     }
   },
   "air_temperature": 9.4,
   "units": {
     "A": {
-      "temperature": 16.437,
-      "intake_temperature": 8.562,
+      "temperature": 16.375,
+      "intake_temperature": 8.688,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "B": {
-      "temperature": 37.875,
+      "temperature": 37.437,
       "intake_temperature": 9.188,
       "intake_estimated": true,
       "mode": "manual",
@@ -30,7 +30,7 @@
       "sensor_ok": true
     },
     "C": {
-      "temperature": 18.937,
+      "temperature": 18.875,
       "intake_temperature": 9.75,
       "intake_estimated": true,
       "mode": "manual",
@@ -38,40 +38,40 @@
       "sensor_ok": true
     },
     "D": {
-      "temperature": 23.625,
-      "intake_temperature": 7.812,
+      "temperature": 23.437,
+      "intake_temperature": 7.875,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "E": {
-      "temperature": 18.062,
-      "intake_temperature": 8.938,
+      "temperature": 17.875,
+      "intake_temperature": 9.0,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "F": {
-      "temperature": 42.187,
-      "intake_temperature": 7.188,
+      "temperature": 41.812,
+      "intake_temperature": 7.25,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "G": {
-      "temperature": 21.687,
-      "intake_temperature": 10.25,
+      "temperature": 22.0,
+      "intake_temperature": 10.125,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "H": {
-      "temperature": 23.5,
-      "intake_temperature": 9.625,
+      "temperature": 23.875,
+      "intake_temperature": 9.562,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
