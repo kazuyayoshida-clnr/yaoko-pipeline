@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T22:24:32+09:00",
+  "updated_at": "2026-12-05T22:24:42+09:00",
   "device": {
     "applied_config_version": 2,
     "started_at": "2026-12-05T22:17:12+09:00",
@@ -14,15 +14,15 @@
   "air_temperature": 9.6,
   "units": {
     "A": {
-      "temperature": 14.875,
-      "intake_temperature": 9.062,
+      "temperature": 14.812,
+      "intake_temperature": 9.125,
       "intake_estimated": true,
       "mode": "auto",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "B": {
-      "temperature": 38.562,
+      "temperature": 38.625,
       "intake_temperature": 9.25,
       "intake_estimated": true,
       "mode": "manual",
@@ -30,24 +30,24 @@
       "sensor_ok": true
     },
     "C": {
-      "temperature": 17.562,
-      "intake_temperature": 10.125,
+      "temperature": 17.375,
+      "intake_temperature": 10.188,
       "intake_estimated": true,
       "mode": "auto",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "D": {
-      "temperature": 19.25,
-      "intake_temperature": 8.75,
+      "temperature": 19.187,
+      "intake_temperature": 8.688,
       "intake_estimated": true,
       "mode": "auto",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "E": {
-      "temperature": 30.062,
-      "intake_temperature": 7.875,
+      "temperature": 30.187,
+      "intake_temperature": 8.0,
       "intake_estimated": true,
       "mode": "auto",
       "relay_actual": "OFF",
@@ -62,16 +62,16 @@
       "sensor_ok": true
     },
     "G": {
-      "temperature": 23.875,
-      "intake_temperature": 9.938,
+      "temperature": 23.937,
+      "intake_temperature": 10.062,
       "intake_estimated": true,
       "mode": "auto",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "H": {
-      "temperature": 25.625,
-      "intake_temperature": 9.312,
+      "temperature": 25.562,
+      "intake_temperature": 9.375,
       "intake_estimated": true,
       "mode": "auto",
       "relay_actual": "OFF",
