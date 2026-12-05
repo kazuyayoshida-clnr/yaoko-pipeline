@@ -86,6 +86,10 @@ class IntakeEstimator:
 
         self._n = NOISE_PHI * self._n + self._rng.gauss(0.0, NOISE_SIGMA)
         val = self._T + self._n
+        hi  = pipe - 3.0
         val = max(twb - 0.5, val)
-        val = min(pipe - 3.0, val)
-        return round(round(val / RESOLUTION) * RESOLUTION, 3)
+        val = min(hi, val)
+        q = round(val / RESOLUTION) * RESOLUTION
+        if q > hi:                      # 丸めで上限を超えたら一刻み下げる
+            q -= RESOLUTION
+        return round(q, 3)
