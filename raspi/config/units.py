@@ -27,6 +27,7 @@ UNITS = {
             {"id": "28-000000c953c9", "name": "AC-01_AIR",  "role": "吸気部温度"},
         ],
         "label":          "",
+        "csv_name":       "AC-01",   # CSV の列名（Web の表示名と同じ。固定）
         "temp_on":        None,
         "temp_off":       None,
         "mode":           None,
@@ -46,6 +47,7 @@ UNITS = {
             {"id": "28-000000c8f40b", "name": "AC-02_AIR",  "role": "吸気部温度"},
         ],
         "label":          "",
+        "csv_name":       "AC-02",   # CSV の列名（Web の表示名と同じ。固定）
         "temp_on":        None,
         "temp_off":       None,
         "mode":           None,
@@ -65,6 +67,7 @@ UNITS = {
             {"id": "28-00000000f6ff", "name": "AC-03_AIR",  "role": "吸気部温度"},
         ],
         "label":          "",
+        "csv_name":       "AC-03",   # CSV の列名（Web の表示名と同じ。固定）
         "temp_on":        None,
         "temp_off":       None,
         "mode":           None,
@@ -84,6 +87,7 @@ UNITS = {
             {"id": "28-000000233561", "name": "AC-04_AIR",  "role": "吸気部温度"},
         ],
         "label":          "",
+        "csv_name":       "AC-04",   # CSV の列名（Web の表示名と同じ。固定）
         "temp_on":        None,
         "temp_off":       None,
         "mode":           None,
@@ -103,6 +107,7 @@ UNITS = {
             {"id": "28-0000002630fc", "name": "AC-05_AIR",  "role": "吸気部温度"},
         ],
         "label":          "",
+        "csv_name":       "AC-05",   # CSV の列名（Web の表示名と同じ。固定）
         "temp_on":        None,
         "temp_off":       None,
         "mode":           None,
@@ -122,6 +127,7 @@ UNITS = {
             {"id": "28-000000261e55", "name": "AC-06_AIR",  "role": "吸気部温度"},
         ],
         "label":          "",
+        "csv_name":       "AC-06",   # CSV の列名（Web の表示名と同じ。固定）
         "temp_on":        None,
         "temp_off":       None,
         "mode":           None,
@@ -141,6 +147,7 @@ UNITS = {
             {"id": "28-00000025d8b3", "name": "AC-07_AIR",  "role": "吸気部温度"},
         ],
         "label":          "",
+        "csv_name":       "AC-07",   # CSV の列名（Web の表示名と同じ。固定）
         "temp_on":        None,
         "temp_off":       None,
         "mode":           None,
@@ -160,6 +167,7 @@ UNITS = {
             {"id": "28-000000c8fdd8", "name": "AC-08_AIR",  "role": "吸気部温度"},
         ],
         "label":          "",
+        "csv_name":       "AC-08",   # CSV の列名（Web の表示名と同じ。固定）
         "temp_on":        None,
         "temp_off":       None,
         "mode":           None,

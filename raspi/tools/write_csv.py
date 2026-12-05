@@ -13,7 +13,9 @@ from datetime import datetime
 
 def _get_headers(units: dict) -> list[str]:
     headers = ["timestamp", "気温[℃]"]
-    for name in units:
+    for key, unit in units.items():
+        # 列名は空調設備番号（AC-01 など。units.py の csv_name）。無ければユニット記号
+        name = unit.get("csv_name") or key
         headers += [
             f"({name})銅管部温度[℃]",
             f"({name})吸気部温度[℃]",
