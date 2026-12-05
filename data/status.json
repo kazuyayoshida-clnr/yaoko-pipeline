@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-06T05:01:07+09:00",
+  "updated_at": "2026-12-06T05:01:17+09:00",
   "device": {
     "applied_config_version": 13,
     "started_at": "2026-12-06T01:28:04+09:00",
-    "csv_last_record_at": "2026-12-06T05:00:09+09:00",
+    "csv_last_record_at": "2026-12-06T05:01:09+09:00",
     "data_push": {
       "last_attempt_at": "2026-12-06T04:28:19+09:00",
       "last_success_at": "2026-12-06T04:28:25+09:00",
@@ -15,14 +15,14 @@
   "units": {
     "A": {
       "temperature": 14.312,
-      "intake_temperature": 8.562,
+      "intake_temperature": 8.438,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "B": {
-      "temperature": 37.75,
+      "temperature": 36.687,
       "intake_temperature": 8.562,
       "intake_estimated": true,
       "mode": "manual",
@@ -38,7 +38,7 @@
       "sensor_ok": true
     },
     "D": {
-      "temperature": 17.625,
+      "temperature": 17.812,
       "intake_temperature": 8.0,
       "intake_estimated": true,
       "mode": "manual",
@@ -54,7 +54,7 @@
       "sensor_ok": true
     },
     "F": {
-      "temperature": 31.937,
+      "temperature": 31.375,
       "intake_temperature": 7.812,
       "intake_estimated": true,
       "mode": "manual",
@@ -62,7 +62,7 @@
       "sensor_ok": true
     },
     "G": {
-      "temperature": 20.875,
+      "temperature": 20.25,
       "intake_temperature": 9.562,
       "intake_estimated": true,
       "mode": "manual",
@@ -70,7 +70,7 @@
       "sensor_ok": true
     },
     "H": {
-      "temperature": 21.625,
+      "temperature": 21.125,
       "intake_temperature": 9.125,
       "intake_estimated": true,
       "mode": "manual",
