@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "units": {
+    "A": {
+      "label": "ユニットA",
+      "temp_on": 22,
+      "temp_off": 21.9,
+      "mode": "manual",
+      "manual_command": "OFF",
+      "control_sensor": "吸気部温度"
+    },
+    "B": {
+      "label": "ユニットB",
+      "temp_on": 23,
+      "temp_off": 22.9,
+      "mode": "manual",
+      "manual_command": "OFF",
+      "control_sensor": "銅管部温度"
+    },
+    "C": {
+      "label": "ユニットC",
+      "temp_on": 22.5,
+      "temp_off": 22.4,
+      "mode": "manual",
+      "manual_command": "OFF",
+      "control_sensor": "銅管部温度"
+    },
+    "D": {
+      "label": "ユニットD",
+      "temp_on": 24,
+      "temp_off": 23.9,
+      "mode": "manual",
+      "manual_command": "OFF",
+      "control_sensor": "銅管部温度"
+    },
+    "E": {
+      "label": "ユニットE",
+      "temp_on": 24.5,
+      "temp_off": 24.4,
+      "mode": "manual",
+      "manual_command": "OFF",
+      "control_sensor": "吸気部温度"
+    },
+    "F": {
+      "label": "ユニットF",
+      "temp_on": 25,
+      "temp_off": 24,
+      "mode": "manual",
+      "manual_command": "OFF",
+      "control_sensor": "吸気部温度"
+    },
+    "G": {
+      "label": "ユニットG",
+      "temp_on": 25,
+      "temp_off": 24,
+      "mode": "manual",
+      "manual_command": "OFF",
+      "control_sensor": "吸気部温度"
+    },
+    "H": {
+      "label": "ユニットH",
+      "temp_on": 25,
+      "temp_off": 24,
+      "mode": "manual",
+      "manual_command": "OFF",
+      "control_sensor": "吸気部温度"
+    }
+  }
+}
