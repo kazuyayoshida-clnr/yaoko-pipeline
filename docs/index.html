@@ -173,7 +173,7 @@
 
     /* ---- フロアマップ ---- */
     .fm-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    #floorMap { width: 100%; min-width: 320px; max-width: 680px; display: block; margin: 0 auto; }
+    #floorMap { width: 100%; min-width: 320px; max-width: 620px; display: block; margin: 0 auto; }
     .fm-legend {
       display: flex; flex-wrap: wrap; gap: 6px 14px;
       margin-top: 8px; font-size: 0.75rem; color: #555;
@@ -300,16 +300,7 @@
   <div class="card" id="floorMapCard">
     <h2>フロアマップ</h2>
     <div class="fm-wrap">
-      <svg id="floorMap" viewBox="0 0 767 520" xmlns="http://www.w3.org/2000/svg">
-        <!-- 建物外壁 -->
-        <path d="M 3 203 L 323 203 M 323 3 L 323 203 M 323 3 L 763 3 M 763 3 L 763 483 M 763 483 L 643 483 M 3 483 L 603 483 M 3 203 L 3 483 M 643 483 L 613 513"
-              stroke="#555" stroke-width="6" fill="none" stroke-linecap="round"/>
-        <!-- エリア背景 -->
-        <rect x="413" y="33"  width="320" height="160" fill="#fafafa" stroke="#e4e4e4" stroke-width="1.5"/>
-        <rect x="413" y="243" width="320" height="200" fill="#fafafa" stroke="#e4e4e4" stroke-width="1.5"/>
-        <rect x="43"  y="243" width="290" height="200" fill="#fafafa" stroke="#e4e4e4" stroke-width="1.5"/>
-        <!-- 出入口マーク -->
-        <text x="623" y="512" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#bbb">出入口</text>
+      <svg id="floorMap" viewBox="0 0 620 260" xmlns="http://www.w3.org/2000/svg">
         <!-- ユニット（JS で描画） -->
         <g id="fm_units"></g>
       </svg>
@@ -385,7 +376,7 @@
     const SITE = {
       noCopperUnits: [],     // 銅管センサがないユニット（ベイシア: E〜H）
       airTempUnit:   null,   // 外気温センサを持つユニット（ベイシア: 'G'）
-      showFloorMap:  false,  // フロアマップ（ヤオコーのレイアウトは未作成）
+      showFloorMap:  true,   // フロアマップ
     };
     const ONLINE_MS  = 2 * 60 * 1000;
 
@@ -401,16 +392,16 @@
     let _csvFiles       = [];
     let _lastUpdatedAt  = null;
 
-    // フロアマップ: draw.io SVG と同一座標系（767×520 viewBox）
+    // フロアマップ（620×260 viewBox）: 上段 AC-01/03/05/07、下段 AC-02/04/06/08
     const UNIT_POSITIONS = {
-      G: { x: 433, y: 133, w: 80,  h: 40  },
-      H: { x: 543, y: 133, w: 170, h: 40  },
-      A: { x: 433, y: 253, w: 40,  h: 180 },
-      B: { x: 513, y: 253, w: 40,  h: 180 },
-      C: { x: 593, y: 253, w: 40,  h: 180 },
-      D: { x: 673, y: 253, w: 40,  h: 180 },
-      E: { x: 203, y: 253, w: 40,  h: 80  },
-      F: { x: 133, y: 253, w: 40,  h: 180 },
+      A: { x: 58,  y: 43,  w: 120, h: 60 },   // AC-01
+      C: { x: 188, y: 43,  w: 120, h: 60 },   // AC-03
+      E: { x: 318, y: 43,  w: 120, h: 60 },   // AC-05
+      G: { x: 448, y: 43,  w: 120, h: 60 },   // AC-07
+      B: { x: 58,  y: 163, w: 120, h: 60 },   // AC-02
+      D: { x: 188, y: 163, w: 120, h: 60 },   // AC-04
+      F: { x: 318, y: 163, w: 120, h: 60 },   // AC-06
+      H: { x: 448, y: 163, w: 120, h: 60 },   // AC-08
     };
 
     // ===================================================================
@@ -487,7 +478,6 @@
         const isOn   = uSt?.relay_actual === 'ON';
         const isAuto = uCfg?.mode === 'auto';
         const isEx   = SITE.noCopperUnits.includes(u);
-        const isWide = p.h <= 50;
 
         let bg, fg, border;
         if (!isOnline || !uSt) {
@@ -509,16 +499,16 @@
         // 背景
         grp.appendChild(mkEl('rect', {
           x: p.x + 1, y: p.y + 1, width: p.w - 2, height: p.h - 2,
-          rx: '4', fill: bg, stroke: border, 'stroke-width': '1.5'
+          rx: '8', fill: bg, stroke: border, 'stroke-width': '1.5'
         }));
 
         // ユニット名（中央）
         grp.appendChild(mkEl('text', {
           x: cx, y: cy + 5,
           'text-anchor': 'middle', 'dominant-baseline': 'middle',
-          'font-family': 'sans-serif', 'font-size': isWide ? '15' : '16',
+          'font-family': 'sans-serif', 'font-size': '18',
           'font-weight': 'bold', 'fill': fg
-        }, u));
+        }, uCfg?.label || u));
 
         // ホバーツールチップ
         const lines = [uCfg?.label || `ユニット${u}`];
