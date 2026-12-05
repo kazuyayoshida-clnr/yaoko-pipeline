@@ -1,21 +1,29 @@
 # ラズパイの稼働監視（Pi の状態に依存しない外部からの見張り）
 #
 # 2026-11-01 〜 12-05、Pi 上の git が rebase 途中で止まり CSV が1か月 GitHub に
-# 上がらなかったが、誰も気づけなかった。その再発防止として、1時間ごとに以下を確認し、
-# 異常があれば Issue を作成する（リポジトリを Watch している人にメール通知が届く）。
-#   - 今月の CSV（data/YYYY_MM.csv）が 3 時間以上コミットされていない
-#   - status.json が 15 分以上更新されていない（Pi 停止・通信断）
-#   - status.json の data_push.consecutive_failures が 3 以上
-# 正常に戻ったら Issue に復旧コメントを付けて自動でクローズする。
+# 上がらなかったが、誰も気づけなかった。その再発防止として 15 分ごとに確認し、
+# 異常があれば Issue を作成してメールで通知する（判定内容は .github/scripts/watchdog.py）。
+#   - CSV が 3 時間以上 GitHub に送信されていない / 送信が 3 回連続失敗
+#   - ラズパイからの状態更新（status.json）が 15 分以上止まっている（Pi 停止・通信断）
+#   - CSV への記録が 15 分以上止まっている
+#   - 温度センサが読めない / 外気温が取れない（90 秒後に再確認して続いていれば）
+#   - 電磁弁が手動設定と違う状態 / Web で変えた設定が 30 分以上反映されない
+# 正常に戻ったら Issue をクローズし、復旧メールを送る。
 #
-# リポジトリはチェックアウトしない（コミット数が非常に多いため API のみで確認する）。
+# メール通知には Secrets の MAIL_USERNAME（Gmail）/ MAIL_PASSWORD（アプリパスワード）/
+# MAIL_TO（送信先）が必要。手動実行で test_mail を ON にするとテストメールを送る。
 
 name: pipeline-watchdog
 
 on:
   schedule:
-    - cron: "17 * * * *"   # 毎時17分（UTC）
+    - cron: "*/15 * * * *"
   workflow_dispatch:
+    inputs:
+      test_mail:
+        description: "テストメールを送る"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -28,75 +36,25 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
+      # コミット数が非常に多いので、監視スクリプトのみ取得する
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: .github
       - name: Check Pi health
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          CSV_STALE_HOURS: "3"
-          STATUS_STALE_MIN: "15"
-          LABEL: pipeline-alert
-        run: |
-          set -euo pipefail
-          now=$(date +%s)
-          problems=()
-
-          # --- 今月の CSV の最終コミット（月初 3 時間は前月ファイルも許容） ---
-          month=$(TZ=Asia/Tokyo date +%Y_%m)
-          prev=$(TZ=Asia/Tokyo date -d "$(TZ=Asia/Tokyo date +%Y-%m-01) -1 day" +%Y_%m)
-          last_csv=""
-          for f in "data/${month}.csv" "data/${prev}.csv"; do
-            t=$(gh api "repos/$REPO/commits?path=$f&per_page=1" --jq '.[0].commit.committer.date // empty' || true)
-            if [ -n "$t" ]; then last_csv=$t; break; fi
-          done
-          if [ -z "$last_csv" ]; then
-            problems+=("CSV（data/${month}.csv）のコミットが見つかりません")
-          else
-            age_h=$(( (now - $(date -d "$last_csv" +%s)) / 3600 ))
-            if [ "$age_h" -ge "$CSV_STALE_HOURS" ]; then
-              problems+=("CSV が ${age_h} 時間 GitHub に送信されていません（最終: $(TZ=Asia/Tokyo date -d "$last_csv" '+%Y-%m-%d %H:%M JST')）")
-            fi
-          fi
-
-          # --- status.json ---
-          status=$(gh api "repos/$REPO/contents/data/status.json" --jq '.content' | base64 -d)
-          updated=$(echo "$status" | jq -r '.updated_at')
-          age_m=$(( (now - $(date -d "$updated" +%s)) / 60 ))
-          if [ "$age_m" -ge "$STATUS_STALE_MIN" ]; then
-            problems+=("status.json が ${age_m} 分更新されていません（Pi 停止・通信断の可能性。最終: $updated）")
-          fi
-          fails=$(echo "$status" | jq -r '.device.data_push.consecutive_failures // 0')
-          if [ "$fails" -ge 3 ]; then
-            err=$(echo "$status" | jq -r '.device.data_push.last_error // ""')
-            problems+=("Pi の CSV 送信が連続 ${fails} 回失敗: ${err}")
-          fi
-          rec=$(echo "$status" | jq -r '.device.csv_last_record_at // empty')
-          if [ -n "$rec" ]; then
-            rec_m=$(( (now - $(date -d "$rec" +%s)) / 60 ))
-            [ "$rec_m" -ge 15 ] && problems+=("Pi の CSV 記録が ${rec_m} 分止まっています")
-          fi
-
-          # --- Issue の作成 / 更新 / クローズ ---
-          gh label create "$LABEL" -R "$REPO" --color d73a4a --description "Pi 稼働監視の自動アラート" 2>/dev/null || true
-          open_issue=$(gh issue list -R "$REPO" --label "$LABEL" --state open --json number --jq '.[0].number // empty')
-
-          if [ ${#problems[@]} -gt 0 ]; then
-            body=$(printf -- '- %s\n' "${problems[@]}")
-            body="$body"$'\n\n'"確認日時: $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M JST')"$'\n'"対処: Pi に SSH し \`journalctl -u iris_pipeline --since \"3 hours ago\" | grep git_push\` と \`git -C ~/yaoko-pipeline status\` を確認してください。"
-            echo "$body"
-            if [ -z "$open_issue" ]; then
-              gh issue create -R "$REPO" --label "$LABEL" --title "【要確認】ラズパイのデータ送信に異常があります" --body "$body"
-            else
-              # 通知が多くなりすぎないよう、既存 Issue へのコメントは 6 時間に1回まで
-              last=$(gh api "repos/$REPO/issues/$open_issue/comments?per_page=100" --jq '.[-1].created_at // empty')
-              [ -z "$last" ] && last=$(gh api "repos/$REPO/issues/$open_issue" --jq '.created_at')
-              if [ $(( now - $(date -d "$last" +%s) )) -ge 21600 ]; then
-                gh issue comment "$open_issue" -R "$REPO" --body "まだ解消していません。"$'\n\n'"$body"
-              fi
-            fi
-            exit 1
-          elif [ -n "$open_issue" ]; then
-            gh issue close "$open_issue" -R "$REPO" --comment "正常に戻りました（$(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M JST')）"
-          fi
-          echo "OK"
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TEST_MAIL: ${{ inputs.test_mail }}
+          SITE_NAME: ヤオコー
+          PAGE_URL: https://kazuyayoshida-clnr.github.io/yaoko-pipeline/
+          PI_DIR: /home/iris/yaoko-pipeline
+          EXPECT_PIPE: "ABCDEFGH"      # 銅管センサが付いているユニット
+          EXPECT_INTAKE: ""    # 吸気センサが付いているユニット
+          MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: python3 .github/scripts/watchdog.py
