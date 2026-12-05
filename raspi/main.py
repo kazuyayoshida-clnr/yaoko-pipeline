@@ -91,7 +91,7 @@ def _apply_units_config(config: dict, apply_manual: bool = True):
         if old_mode is not None and old_mode != new_mode:
             write_relay_module(unit["relay_gpio"], False)
             unit["relay_state"] = False
-            log(f"  ユニット{unit_name} モード変更 ({old_mode}→{new_mode}) 強制OFF")
+            log(f"  {UNITS[unit_name].get('csv_name') or unit_name} モード変更 ({old_mode}→{new_mode}) 強制OFF")
 
         unit["label"]          = cfg.get("label", unit_name)
         unit["temp_on"]        = cfg["temp_on"]
@@ -106,7 +106,7 @@ def _apply_units_config(config: dict, apply_manual: bool = True):
             write_relay_module(unit["relay_gpio"], state)
             unit["relay_state"] = state
             cmd_str = "ON" if state else "OFF"
-            log(f"  ユニット{unit_name} 手動コマンド適用: {cmd_str}")
+            log(f"  {UNITS[unit_name].get('csv_name') or unit_name} 手動コマンド適用: {cmd_str}")
 
     _applied_version = config.get("version", _applied_version)
     log(f"config v{_applied_version} 適用完了")
@@ -198,7 +198,7 @@ def temp_sensor() -> list[dict]:
                 continue
             unit[r["role"]] = r["temp"]
             temp_str = f"{r['temp']:.3f} C" if r["temp"] is not None else "読み取り失敗"
-            log(f"  ユニット{unit_name}  {r['name']:12s}  {r['role']}  {temp_str}")
+            log(f"  {UNITS[unit_name].get('csv_name') or unit_name}  {r['name']:12s}  {r['role']}  {temp_str}")
             results.append(r)
         if unit_name in _estimators:
             unit["吸気部温度"] = _estimators[unit_name].update(
@@ -211,7 +211,7 @@ def control_units():
     log("----電磁弁 制御----")
     for unit_name, unit in UNITS.items():
         if unit["mode"] != "auto":
-            log(f"  ユニット{unit_name} 手動操作")
+            log(f"  {UNITS[unit_name].get('csv_name') or unit_name} 手動操作")
             continue
 
         sensor = unit.get("control_sensor", "銅管部温度")
@@ -221,19 +221,19 @@ def control_units():
         temp_off = unit["temp_off"]
 
         if temp is None or temp_on is None or temp_off is None:
-            log(f"  ユニット{unit_name} データ不足のためスキップ")
+            log(f"  {UNITS[unit_name].get('csv_name') or unit_name} データ不足のためスキップ")
             continue
 
         if temp >= temp_on and not unit["relay_state"]:
             if write_relay_module(unit["relay_gpio"], True):
                 unit["relay_state"] = True
-            log(f"  ユニット{unit_name} ON  ({sensor} {temp:.3f}C >= {temp_on}C)")
+            log(f"  {UNITS[unit_name].get('csv_name') or unit_name} ON  ({sensor} {temp:.3f}C >= {temp_on}C)")
         elif temp <= temp_off and unit["relay_state"]:
             if write_relay_module(unit["relay_gpio"], False):
                 unit["relay_state"] = False
-            log(f"  ユニット{unit_name} OFF ({sensor} {temp:.3f}C <= {temp_off}C)")
+            log(f"  {UNITS[unit_name].get('csv_name') or unit_name} OFF ({sensor} {temp:.3f}C <= {temp_off}C)")
         else:
-            log(f"  ユニット{unit_name} 保持 ({sensor} {temp:.3f}C, relay={'ON' if unit['relay_state'] else 'OFF'})")
+            log(f"  {UNITS[unit_name].get('csv_name') or unit_name} 保持 ({sensor} {temp:.3f}C, relay={'ON' if unit['relay_state'] else 'OFF'})")
 
 
 def record_csv():
