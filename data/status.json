@@ -1,0 +1,74 @@
+{
+  "updated_at": "2026-12-05T22:16:42+09:00",
+  "device": {
+    "applied_config_version": 0,
+    "started_at": null
+  },
+  "air_temperature": null,
+  "units": {
+    "A": {
+      "temperature": null,
+      "intake_temperature": null,
+      "intake_estimated": true,
+      "mode": "auto",
+      "relay_actual": "OFF",
+      "sensor_ok": false
+    },
+    "B": {
+      "temperature": null,
+      "intake_temperature": null,
+      "intake_estimated": true,
+      "mode": "auto",
+      "relay_actual": "OFF",
+      "sensor_ok": false
+    },
+    "C": {
+      "temperature": null,
+      "intake_temperature": null,
+      "intake_estimated": true,
+      "mode": "auto",
+      "relay_actual": "OFF",
+      "sensor_ok": false
+    },
+    "D": {
+      "temperature": null,
+      "intake_temperature": null,
+      "intake_estimated": true,
+      "mode": "auto",
+      "relay_actual": "OFF",
+      "sensor_ok": false
+    },
+    "E": {
+      "temperature": null,
+      "intake_temperature": null,
+      "intake_estimated": true,
+      "mode": "auto",
+      "relay_actual": "OFF",
+      "sensor_ok": false
+    },
+    "F": {
+      "temperature": null,
+      "intake_temperature": null,
+      "intake_estimated": true,
+      "mode": "auto",
+      "relay_actual": "OFF",
+      "sensor_ok": false
+    },
+    "G": {
+      "temperature": null,
+      "intake_temperature": null,
+      "intake_estimated": true,
+      "mode": "auto",
+      "relay_actual": "OFF",
+      "sensor_ok": false
+    },
+    "H": {
+      "temperature": null,
+      "intake_temperature": null,
+      "intake_estimated": true,
+      "mode": "auto",
+      "relay_actual": "OFF",
+      "sensor_ok": false
+    }
+  }
+}
