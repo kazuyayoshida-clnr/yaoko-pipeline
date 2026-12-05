@@ -1,8 +1,10 @@
 import RPi.GPIO as GPIO  # type: ignore
 import json
 import os
+import socket
 import threading
 import time
+import traceback
 from datetime import datetime, timezone, timedelta
 from config.units import UNITS
 from config.data_config import (
@@ -257,6 +259,26 @@ def _device_info() -> dict:
 
 
 # ---------------------------------------------------------------------------
+# systemd ウォッチドッグ
+#   iris_pipeline.service の WatchdogSec 以内に WATCHDOG=1 が届かないと systemd が再起動する。
+#   制御サイクル（センサ読取・電磁弁制御）が完了するたびに通知するので、
+#   プログラムが固まった・制御が失敗し続ける場合は自動で再起動される。
+# ---------------------------------------------------------------------------
+
+def _sd_notify(msg: str):
+    addr = os.environ.get("NOTIFY_SOCKET")
+    if not addr:
+        return
+    if addr.startswith("@"):
+        addr = "\0" + addr[1:]
+    try:
+        with socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as s:
+            s.sendto(msg.encode(), addr)
+    except OSError:
+        pass
+
+
+# ---------------------------------------------------------------------------
 # メインループ
 # ---------------------------------------------------------------------------
 
@@ -272,6 +294,7 @@ def main():
 
     try:
         while True:
+          try:
             now = time.time()
 
             # ① センサ・制御（CONTROL_INTERVAL）
@@ -283,6 +306,7 @@ def main():
                 if _pending_config is not None:
                     _apply_units_config(_pending_config)
                     _pending_config = None
+                _sd_notify("WATCHDOG=1")
 
             # ② GitHub 設定確認（CONFIG_POLL_INTERVAL）
             if now - last_config_poll >= CONFIG_POLL_INTERVAL:
@@ -318,6 +342,13 @@ def main():
                 data_push.git_push_data_async()
 
             time.sleep(0.1)
+          except KeyboardInterrupt:
+            raise
+          except Exception:
+            # 1回の失敗でプログラムごと落ちない（再起動のたびに電磁弁が OFF になるのを防ぐ）。
+            # 制御サイクルが失敗し続けると WATCHDOG 通知が止まり、systemd が再起動する。
+            log("メインループでエラー:\n" + traceback.format_exc())
+            time.sleep(1)
 
     except KeyboardInterrupt:
         log("停止しました")

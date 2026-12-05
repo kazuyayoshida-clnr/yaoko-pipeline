@@ -15,6 +15,10 @@ Environment="PATH=/home/iris/yaoko-pipeline/.venv/bin:/usr/local/sbin:/usr/local
 ExecStart=/home/iris/yaoko-pipeline/.venv/bin/python main.py
 Restart=always
 RestartSec=10
+# 制御サイクルが 10 分間完了しない（プログラムが固まった）場合は systemd が強制再起動する
+# （main.py が制御サイクルごとに WATCHDOG=1 を通知する）
+WatchdogSec=600
+NotifyAccess=main
 StandardOutput=journal
 StandardError=journal
 

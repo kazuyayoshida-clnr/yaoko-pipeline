@@ -19,7 +19,8 @@ def _read_sysfs(device_id: str) -> float | None:
         if temp in (85.0, -127.0):
             return None
         return temp
-    except (IndexError, ValueError):
+    except (IndexError, ValueError, OSError):
+        # OSError: センサの抜け・通信不良で読み取り中にエラーになる場合（制御ループを落とさない）
         return None
 
 
