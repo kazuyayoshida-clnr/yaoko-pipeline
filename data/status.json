@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T22:20:41+09:00",
+  "updated_at": "2026-12-05T22:20:51+09:00",
   "device": {
     "applied_config_version": 2,
     "started_at": "2026-12-05T22:17:12+09:00",
@@ -14,8 +14,8 @@
   "air_temperature": 9.6,
   "units": {
     "A": {
-      "temperature": 17.437,
-      "intake_temperature": 8.688,
+      "temperature": 17.125,
+      "intake_temperature": 8.75,
       "intake_estimated": true,
       "mode": "auto",
       "relay_actual": "OFF",
@@ -30,48 +30,48 @@
       "sensor_ok": true
     },
     "C": {
-      "temperature": 18.5,
-      "intake_temperature": 9.75,
+      "temperature": 18.437,
+      "intake_temperature": 9.688,
       "intake_estimated": true,
       "mode": "auto",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "D": {
-      "temperature": 18.625,
-      "intake_temperature": 8.375,
+      "temperature": 18.5,
+      "intake_temperature": 8.438,
       "intake_estimated": true,
       "mode": "auto",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "E": {
-      "temperature": 25.375,
-      "intake_temperature": 8.75,
+      "temperature": 25.937,
+      "intake_temperature": 8.625,
       "intake_estimated": true,
       "mode": "auto",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "F": {
-      "temperature": 47.125,
-      "intake_temperature": 7.188,
+      "temperature": 47.062,
+      "intake_temperature": 7.125,
       "intake_estimated": true,
       "mode": "auto",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "G": {
-      "temperature": 25.187,
-      "intake_temperature": 9.625,
+      "temperature": 25.125,
+      "intake_temperature": 9.688,
       "intake_estimated": true,
       "mode": "auto",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "H": {
-      "temperature": 26.875,
-      "intake_temperature": 8.688,
+      "temperature": 26.75,
+      "intake_temperature": 8.75,
       "intake_estimated": true,
       "mode": "auto",
       "relay_actual": "OFF",
