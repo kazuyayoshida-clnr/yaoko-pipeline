@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-07T08:35:56+09:00",
+  "updated_at": "2026-12-07T08:36:06+09:00",
   "device": {
     "applied_config_version": 13,
     "started_at": "2026-12-06T01:28:04+09:00",
-    "csv_last_record_at": "2026-12-07T08:34:58+09:00",
+    "csv_last_record_at": "2026-12-07T08:35:58+09:00",
     "data_push": {
       "last_attempt_at": "2026-12-07T08:30:56+09:00",
       "last_success_at": "2026-12-07T08:31:02+09:00",
@@ -22,23 +22,23 @@
       "sensor_ok": true
     },
     "B": {
-      "temperature": 33.75,
-      "intake_temperature": 11.5,
+      "temperature": 33.187,
+      "intake_temperature": 11.375,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "C": {
-      "temperature": 21.25,
-      "intake_temperature": 11.312,
+      "temperature": 20.75,
+      "intake_temperature": 11.375,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "D": {
-      "temperature": 24.187,
+      "temperature": 24.562,
       "intake_temperature": 10.438,
       "intake_estimated": true,
       "mode": "manual",
@@ -46,7 +46,7 @@
       "sensor_ok": true
     },
     "E": {
-      "temperature": 28.75,
+      "temperature": 29.0,
       "intake_temperature": 10.438,
       "intake_estimated": true,
       "mode": "manual",
@@ -54,7 +54,7 @@
       "sensor_ok": true
     },
     "F": {
-      "temperature": 34.75,
+      "temperature": 34.687,
       "intake_temperature": 10.438,
       "intake_estimated": true,
       "mode": "manual",
@@ -62,7 +62,7 @@
       "sensor_ok": true
     },
     "G": {
-      "temperature": 24.25,
+      "temperature": 24.312,
       "intake_temperature": 12.25,
       "intake_estimated": true,
       "mode": "manual",
@@ -70,7 +70,7 @@
       "sensor_ok": true
     },
     "H": {
-      "temperature": 26.625,
+      "temperature": 26.5,
       "intake_temperature": 11.375,
       "intake_estimated": true,
       "mode": "manual",
