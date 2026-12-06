@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T13:07:42+09:00",
+  "updated_at": "2026-12-06T13:07:52+09:00",
   "device": {
     "applied_config_version": 13,
     "started_at": "2026-12-06T01:28:04+09:00",
@@ -14,23 +14,23 @@
   "air_temperature": 14.3,
   "units": {
     "A": {
-      "temperature": 26.437,
-      "intake_temperature": 13.188,
+      "temperature": 27.312,
+      "intake_temperature": 13.25,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "B": {
-      "temperature": 47.187,
-      "intake_temperature": 14.0,
+      "temperature": 47.875,
+      "intake_temperature": 14.062,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "C": {
-      "temperature": 37.25,
+      "temperature": 36.937,
       "intake_temperature": 12.75,
       "intake_estimated": true,
       "mode": "manual",
@@ -39,14 +39,14 @@
     },
     "D": {
       "temperature": 32.062,
-      "intake_temperature": 12.438,
+      "intake_temperature": 12.375,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "E": {
-      "temperature": 30.75,
+      "temperature": 30.875,
       "intake_temperature": 13.375,
       "intake_estimated": true,
       "mode": "manual",
@@ -54,15 +54,15 @@
       "sensor_ok": true
     },
     "F": {
-      "temperature": 34.125,
-      "intake_temperature": 12.625,
+      "temperature": 34.062,
+      "intake_temperature": 12.688,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "G": {
-      "temperature": 29.562,
+      "temperature": 29.625,
       "intake_temperature": 14.75,
       "intake_estimated": true,
       "mode": "manual",
@@ -70,7 +70,7 @@
       "sensor_ok": true
     },
     "H": {
-      "temperature": 30.625,
+      "temperature": 30.687,
       "intake_temperature": 14.062,
       "intake_estimated": true,
       "mode": "manual",
