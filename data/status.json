@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-06T23:48:19+09:00",
+  "updated_at": "2026-12-06T23:48:29+09:00",
   "device": {
     "applied_config_version": 13,
     "started_at": "2026-12-06T01:28:04+09:00",
-    "csv_last_record_at": "2026-12-06T23:47:20+09:00",
+    "csv_last_record_at": "2026-12-06T23:48:20+09:00",
     "data_push": {
       "last_attempt_at": "2026-12-06T23:30:06+09:00",
       "last_success_at": "2026-12-06T23:30:12+09:00",
@@ -22,23 +22,23 @@
       "sensor_ok": true
     },
     "B": {
-      "temperature": 34.437,
-      "intake_temperature": 11.812,
+      "temperature": 34.375,
+      "intake_temperature": 11.875,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "C": {
-      "temperature": 19.062,
-      "intake_temperature": 12.812,
+      "temperature": 18.937,
+      "intake_temperature": 12.875,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "D": {
-      "temperature": 23.0,
+      "temperature": 23.125,
       "intake_temperature": 11.188,
       "intake_estimated": true,
       "mode": "manual",
@@ -46,7 +46,7 @@
       "sensor_ok": true
     },
     "E": {
-      "temperature": 27.375,
+      "temperature": 27.562,
       "intake_temperature": 11.188,
       "intake_estimated": true,
       "mode": "manual",
@@ -54,7 +54,7 @@
       "sensor_ok": true
     },
     "F": {
-      "temperature": 35.25,
+      "temperature": 35.125,
       "intake_temperature": 10.812,
       "intake_estimated": true,
       "mode": "manual",
@@ -62,15 +62,15 @@
       "sensor_ok": true
     },
     "G": {
-      "temperature": 21.187,
-      "intake_temperature": 12.75,
+      "temperature": 21.437,
+      "intake_temperature": 12.875,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "H": {
-      "temperature": 22.562,
+      "temperature": 22.812,
       "intake_temperature": 12.188,
       "intake_estimated": true,
       "mode": "manual",
