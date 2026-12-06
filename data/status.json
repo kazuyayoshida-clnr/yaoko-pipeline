@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-06T22:29:58+09:00",
+  "updated_at": "2026-12-06T22:30:08+09:00",
   "device": {
     "applied_config_version": 13,
     "started_at": "2026-12-06T01:28:04+09:00",
-    "csv_last_record_at": "2026-12-06T22:28:59+09:00",
+    "csv_last_record_at": "2026-12-06T22:30:00+09:00",
     "data_push": {
-      "last_attempt_at": "2026-12-06T21:30:08+09:00",
-      "last_success_at": "2026-12-06T21:30:13+09:00",
+      "last_attempt_at": "2026-12-06T22:30:00+09:00",
+      "last_success_at": "2026-12-06T22:30:05+09:00",
       "last_error": null,
       "consecutive_failures": 0
     }
@@ -14,15 +14,15 @@
   "air_temperature": 12.3,
   "units": {
     "A": {
-      "temperature": 17.125,
-      "intake_temperature": 11.875,
+      "temperature": 17.187,
+      "intake_temperature": 11.938,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "B": {
-      "temperature": 35.625,
+      "temperature": 34.937,
       "intake_temperature": 11.875,
       "intake_estimated": true,
       "mode": "manual",
@@ -31,14 +31,14 @@
     },
     "C": {
       "temperature": 17.75,
-      "intake_temperature": 12.812,
+      "intake_temperature": 12.75,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "D": {
-      "temperature": 18.187,
+      "temperature": 18.062,
       "intake_temperature": 12.062,
       "intake_estimated": true,
       "mode": "manual",
@@ -54,7 +54,7 @@
       "sensor_ok": true
     },
     "F": {
-      "temperature": 44.125,
+      "temperature": 44.062,
       "intake_temperature": 10.812,
       "intake_estimated": true,
       "mode": "manual",
@@ -62,7 +62,7 @@
       "sensor_ok": true
     },
     "G": {
-      "temperature": 25.25,
+      "temperature": 25.5,
       "intake_temperature": 13.0,
       "intake_estimated": true,
       "mode": "manual",
@@ -71,7 +71,7 @@
     },
     "H": {
       "temperature": 27.0,
-      "intake_temperature": 12.062,
+      "intake_temperature": 12.125,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
