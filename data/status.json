@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-06T15:02:52+09:00",
+  "updated_at": "2026-12-06T15:03:02+09:00",
   "device": {
     "applied_config_version": 13,
     "started_at": "2026-12-06T01:28:04+09:00",
-    "csv_last_record_at": "2026-12-06T15:01:53+09:00",
+    "csv_last_record_at": "2026-12-06T15:02:54+09:00",
     "data_push": {
       "last_attempt_at": "2026-12-06T14:29:15+09:00",
       "last_success_at": "2026-12-06T14:29:20+09:00",
@@ -14,39 +14,39 @@
   "air_temperature": 13.4,
   "units": {
     "A": {
-      "temperature": 22.875,
-      "intake_temperature": 13.062,
+      "temperature": 23.312,
+      "intake_temperature": 13.0,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "B": {
-      "temperature": 35.125,
-      "intake_temperature": 13.438,
+      "temperature": 35.312,
+      "intake_temperature": 13.375,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "C": {
-      "temperature": 19.375,
-      "intake_temperature": 14.312,
+      "temperature": 19.5,
+      "intake_temperature": 14.188,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "D": {
-      "temperature": 28.0,
-      "intake_temperature": 11.625,
+      "temperature": 27.875,
+      "intake_temperature": 11.688,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "E": {
-      "temperature": 32.937,
+      "temperature": 33.0,
       "intake_temperature": 11.875,
       "intake_estimated": true,
       "mode": "manual",
@@ -54,15 +54,15 @@
       "sensor_ok": true
     },
     "F": {
-      "temperature": 39.625,
-      "intake_temperature": 11.312,
+      "temperature": 39.687,
+      "intake_temperature": 11.375,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "G": {
-      "temperature": 24.937,
+      "temperature": 25.187,
       "intake_temperature": 14.25,
       "intake_estimated": true,
       "mode": "manual",
@@ -70,7 +70,7 @@
       "sensor_ok": true
     },
     "H": {
-      "temperature": 27.0,
+      "temperature": 26.812,
       "intake_temperature": 13.438,
       "intake_estimated": true,
       "mode": "manual",
