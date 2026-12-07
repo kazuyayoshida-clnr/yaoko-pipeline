@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T17:19:44+09:00",
+  "updated_at": "2026-12-07T17:19:54+09:00",
   "device": {
     "applied_config_version": 15,
     "started_at": "2026-12-06T01:28:04+09:00",
@@ -14,40 +14,40 @@
   "air_temperature": 11.9,
   "units": {
     "A": {
-      "temperature": 15.875,
-      "intake_temperature": 11.5,
+      "temperature": 15.812,
+      "intake_temperature": 11.438,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "B": {
-      "temperature": 41.562,
-      "intake_temperature": 11.812,
+      "temperature": 43.0,
+      "intake_temperature": 11.75,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "C": {
-      "temperature": 22.75,
-      "intake_temperature": 12.0,
+      "temperature": 23.125,
+      "intake_temperature": 12.062,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "D": {
-      "temperature": 30.875,
-      "intake_temperature": 10.25,
+      "temperature": 31.125,
+      "intake_temperature": 10.188,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "E": {
-      "temperature": 20.125,
-      "intake_temperature": 11.812,
+      "temperature": 20.437,
+      "intake_temperature": 11.688,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
@@ -63,15 +63,15 @@
     },
     "G": {
       "temperature": 27.875,
-      "intake_temperature": 12.25,
+      "intake_temperature": 12.312,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "H": {
-      "temperature": 29.625,
-      "intake_temperature": 11.188,
+      "temperature": 29.562,
+      "intake_temperature": 11.312,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
