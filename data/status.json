@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T11:26:57+09:00",
+  "updated_at": "2026-12-08T11:27:07+09:00",
   "device": {
     "applied_config_version": 15,
     "started_at": "2026-12-06T01:28:04+09:00",
@@ -14,39 +14,39 @@
   "air_temperature": 18.6,
   "units": {
     "A": {
-      "temperature": 32.875,
-      "intake_temperature": 17.25,
-      "intake_estimated": true,
-      "mode": "manual",
-      "relay_actual": "OFF",
-      "sensor_ok": true
-    },
-    "B": {
-      "temperature": 45.687,
-      "intake_temperature": 18.188,
-      "intake_estimated": true,
-      "mode": "manual",
-      "relay_actual": "OFF",
-      "sensor_ok": true
-    },
-    "C": {
-      "temperature": 33.875,
-      "intake_temperature": 17.688,
-      "intake_estimated": true,
-      "mode": "manual",
-      "relay_actual": "OFF",
-      "sensor_ok": true
-    },
-    "D": {
-      "temperature": 32.375,
+      "temperature": 33.187,
       "intake_temperature": 17.312,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
+    "B": {
+      "temperature": 46.0,
+      "intake_temperature": 18.312,
+      "intake_estimated": true,
+      "mode": "manual",
+      "relay_actual": "OFF",
+      "sensor_ok": true
+    },
+    "C": {
+      "temperature": 34.125,
+      "intake_temperature": 17.75,
+      "intake_estimated": true,
+      "mode": "manual",
+      "relay_actual": "OFF",
+      "sensor_ok": true
+    },
+    "D": {
+      "temperature": 32.75,
+      "intake_temperature": 17.25,
+      "intake_estimated": true,
+      "mode": "manual",
+      "relay_actual": "OFF",
+      "sensor_ok": true
+    },
     "E": {
-      "temperature": 35.375,
+      "temperature": 35.25,
       "intake_temperature": 17.688,
       "intake_estimated": true,
       "mode": "manual",
@@ -55,14 +55,14 @@
     },
     "F": {
       "temperature": 43.0,
-      "intake_temperature": 16.5,
+      "intake_temperature": 16.438,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "G": {
-      "temperature": 31.437,
+      "temperature": 31.5,
       "intake_temperature": 19.312,
       "intake_estimated": true,
       "mode": "manual",
@@ -70,8 +70,8 @@
       "sensor_ok": true
     },
     "H": {
-      "temperature": 32.562,
-      "intake_temperature": 18.438,
+      "temperature": 32.625,
+      "intake_temperature": 18.5,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
