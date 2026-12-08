@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T18:37:58+09:00",
+  "updated_at": "2026-12-08T18:38:09+09:00",
   "device": {
     "applied_config_version": 15,
     "started_at": "2026-12-06T01:28:04+09:00",
@@ -14,15 +14,15 @@
   "air_temperature": 14.1,
   "units": {
     "A": {
-      "temperature": 22.25,
-      "intake_temperature": 13.562,
+      "temperature": 22.375,
+      "intake_temperature": 13.5,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "B": {
-      "temperature": 50.375,
+      "temperature": 50.312,
       "intake_temperature": 13.75,
       "intake_estimated": true,
       "mode": "manual",
@@ -30,15 +30,15 @@
       "sensor_ok": true
     },
     "C": {
-      "temperature": 25.875,
-      "intake_temperature": 13.438,
+      "temperature": 25.687,
+      "intake_temperature": 13.5,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "D": {
-      "temperature": 30.312,
+      "temperature": 30.187,
       "intake_temperature": 12.0,
       "intake_estimated": true,
       "mode": "manual",
@@ -46,7 +46,7 @@
       "sensor_ok": true
     },
     "E": {
-      "temperature": 30.625,
+      "temperature": 29.812,
       "intake_temperature": 12.625,
       "intake_estimated": true,
       "mode": "manual",
@@ -54,7 +54,7 @@
       "sensor_ok": true
     },
     "F": {
-      "temperature": 43.812,
+      "temperature": 43.625,
       "intake_temperature": 12.062,
       "intake_estimated": true,
       "mode": "manual",
@@ -62,7 +62,7 @@
       "sensor_ok": true
     },
     "G": {
-      "temperature": 29.125,
+      "temperature": 29.312,
       "intake_temperature": 14.812,
       "intake_estimated": true,
       "mode": "manual",
@@ -70,7 +70,7 @@
       "sensor_ok": true
     },
     "H": {
-      "temperature": 31.375,
+      "temperature": 31.5,
       "intake_temperature": 13.625,
       "intake_estimated": true,
       "mode": "manual",
