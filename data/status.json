@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T20:28:57+09:00",
+  "updated_at": "2026-12-08T20:29:07+09:00",
   "device": {
     "applied_config_version": 15,
     "started_at": "2026-12-06T01:28:04+09:00",
@@ -14,23 +14,23 @@
   "air_temperature": 12.5,
   "units": {
     "A": {
-      "temperature": 22.375,
-      "intake_temperature": 11.375,
+      "temperature": 22.312,
+      "intake_temperature": 11.438,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "B": {
-      "temperature": 50.937,
-      "intake_temperature": 12.062,
+      "temperature": 50.75,
+      "intake_temperature": 12.0,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "C": {
-      "temperature": 27.5,
+      "temperature": 27.812,
       "intake_temperature": 11.75,
       "intake_estimated": true,
       "mode": "manual",
@@ -38,7 +38,7 @@
       "sensor_ok": true
     },
     "D": {
-      "temperature": 31.062,
+      "temperature": 31.25,
       "intake_temperature": 10.375,
       "intake_estimated": true,
       "mode": "manual",
@@ -46,7 +46,7 @@
       "sensor_ok": true
     },
     "E": {
-      "temperature": 32.312,
+      "temperature": 32.375,
       "intake_temperature": 11.375,
       "intake_estimated": true,
       "mode": "manual",
@@ -54,7 +54,7 @@
       "sensor_ok": true
     },
     "F": {
-      "temperature": 41.375,
+      "temperature": 42.062,
       "intake_temperature": 10.5,
       "intake_estimated": true,
       "mode": "manual",
@@ -62,7 +62,7 @@
       "sensor_ok": true
     },
     "G": {
-      "temperature": 31.562,
+      "temperature": 32.687,
       "intake_temperature": 12.875,
       "intake_estimated": true,
       "mode": "manual",
@@ -70,7 +70,7 @@
       "sensor_ok": true
     },
     "H": {
-      "temperature": 36.125,
+      "temperature": 38.375,
       "intake_temperature": 12.062,
       "intake_estimated": true,
       "mode": "manual",
