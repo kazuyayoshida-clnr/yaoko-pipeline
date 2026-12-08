@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T21:29:43+09:00",
+  "updated_at": "2026-12-08T21:29:53+09:00",
   "device": {
     "applied_config_version": 15,
     "started_at": "2026-12-06T01:28:04+09:00",
@@ -14,31 +14,31 @@
   "air_temperature": 12.2,
   "units": {
     "A": {
-      "temperature": 27.062,
-      "intake_temperature": 11.312,
+      "temperature": 27.812,
+      "intake_temperature": 11.25,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "B": {
-      "temperature": 43.875,
-      "intake_temperature": 11.812,
+      "temperature": 43.687,
+      "intake_temperature": 11.875,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "C": {
-      "temperature": 32.125,
-      "intake_temperature": 11.125,
+      "temperature": 31.812,
+      "intake_temperature": 11.062,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "D": {
-      "temperature": 30.437,
+      "temperature": 30.5,
       "intake_temperature": 10.312,
       "intake_estimated": true,
       "mode": "manual",
@@ -46,8 +46,8 @@
       "sensor_ok": true
     },
     "E": {
-      "temperature": 36.0,
-      "intake_temperature": 10.562,
+      "temperature": 36.187,
+      "intake_temperature": 10.5,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
@@ -62,16 +62,16 @@
       "sensor_ok": true
     },
     "G": {
-      "temperature": 29.812,
-      "intake_temperature": 12.25,
+      "temperature": 29.75,
+      "intake_temperature": 12.312,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "H": {
-      "temperature": 32.062,
-      "intake_temperature": 11.438,
+      "temperature": 32.125,
+      "intake_temperature": 11.5,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
