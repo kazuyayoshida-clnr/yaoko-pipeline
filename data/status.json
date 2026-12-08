@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T20:51:24+09:00",
+  "updated_at": "2026-12-08T20:51:34+09:00",
   "device": {
     "applied_config_version": 15,
     "started_at": "2026-12-06T01:28:04+09:00",
@@ -15,30 +15,30 @@
   "units": {
     "A": {
       "temperature": 23.125,
-      "intake_temperature": 10.875,
+      "intake_temperature": 10.812,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "B": {
-      "temperature": 54.562,
-      "intake_temperature": 12.188,
+      "temperature": 55.062,
+      "intake_temperature": 12.25,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "C": {
-      "temperature": 34.875,
-      "intake_temperature": 10.5,
+      "temperature": 34.625,
+      "intake_temperature": 10.562,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "D": {
-      "temperature": 31.5,
+      "temperature": 31.375,
       "intake_temperature": 10.188,
       "intake_estimated": true,
       "mode": "manual",
@@ -47,14 +47,14 @@
     },
     "E": {
       "temperature": 33.0,
-      "intake_temperature": 10.625,
+      "intake_temperature": 10.562,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "F": {
-      "temperature": 45.312,
+      "temperature": 45.437,
       "intake_temperature": 10.188,
       "intake_estimated": true,
       "mode": "manual",
@@ -62,15 +62,15 @@
       "sensor_ok": true
     },
     "G": {
-      "temperature": 28.5,
-      "intake_temperature": 12.812,
+      "temperature": 28.625,
+      "intake_temperature": 12.75,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "H": {
-      "temperature": 29.937,
+      "temperature": 30.125,
       "intake_temperature": 11.75,
       "intake_estimated": true,
       "mode": "manual",
