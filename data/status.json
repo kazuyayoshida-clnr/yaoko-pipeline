@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T01:55:36+09:00",
+  "updated_at": "2026-12-10T01:55:46+09:00",
   "device": {
     "applied_config_version": 15,
     "started_at": "2026-12-06T01:28:04+09:00",
@@ -15,14 +15,14 @@
   "units": {
     "A": {
       "temperature": 10.5,
-      "intake_temperature": 7.375,
+      "intake_temperature": 7.312,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "B": {
-      "temperature": 25.375,
+      "temperature": 24.312,
       "intake_temperature": 7.75,
       "intake_estimated": true,
       "mode": "manual",
@@ -30,15 +30,15 @@
       "sensor_ok": true
     },
     "C": {
-      "temperature": 12.687,
-      "intake_temperature": 8.438,
+      "temperature": 12.5,
+      "intake_temperature": 8.375,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "D": {
-      "temperature": 14.312,
+      "temperature": 14.187,
       "intake_temperature": 7.25,
       "intake_estimated": true,
       "mode": "manual",
@@ -46,8 +46,8 @@
       "sensor_ok": true
     },
     "E": {
-      "temperature": 19.75,
-      "intake_temperature": 7.125,
+      "temperature": 19.5,
+      "intake_temperature": 7.188,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
@@ -55,22 +55,22 @@
     },
     "F": {
       "temperature": 23.687,
-      "intake_temperature": 7.0,
+      "intake_temperature": 6.875,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "G": {
-      "temperature": 18.125,
-      "intake_temperature": 8.812,
+      "temperature": 17.937,
+      "intake_temperature": 8.75,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "H": {
-      "temperature": 19.25,
+      "temperature": 19.687,
       "intake_temperature": 8.188,
       "intake_estimated": true,
       "mode": "manual",
