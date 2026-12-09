@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-09T14:34:06+09:00",
+  "updated_at": "2026-12-09T14:34:16+09:00",
   "device": {
     "applied_config_version": 15,
     "started_at": "2026-12-06T01:28:04+09:00",
-    "csv_last_record_at": "2026-12-09T14:33:08+09:00",
+    "csv_last_record_at": "2026-12-09T14:34:08+09:00",
     "data_push": {
       "last_attempt_at": "2026-12-09T13:35:31+09:00",
       "last_success_at": "2026-12-09T13:35:37+09:00",
@@ -15,22 +15,22 @@
   "units": {
     "A": {
       "temperature": 21.625,
-      "intake_temperature": 8.812,
+      "intake_temperature": 8.688,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "B": {
-      "temperature": 31.937,
-      "intake_temperature": 9.5,
+      "temperature": 32.0,
+      "intake_temperature": 9.438,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "C": {
-      "temperature": 21.0,
+      "temperature": 20.875,
       "intake_temperature": 9.062,
       "intake_estimated": true,
       "mode": "manual",
@@ -46,7 +46,7 @@
       "sensor_ok": true
     },
     "E": {
-      "temperature": 26.625,
+      "temperature": 26.937,
       "intake_temperature": 8.438,
       "intake_estimated": true,
       "mode": "manual",
@@ -54,7 +54,7 @@
       "sensor_ok": true
     },
     "F": {
-      "temperature": 35.5,
+      "temperature": 35.312,
       "intake_temperature": 8.438,
       "intake_estimated": true,
       "mode": "manual",
@@ -62,15 +62,15 @@
       "sensor_ok": true
     },
     "G": {
-      "temperature": 25.312,
-      "intake_temperature": 10.062,
+      "temperature": 25.5,
+      "intake_temperature": 10.125,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "H": {
-      "temperature": 26.937,
+      "temperature": 27.062,
       "intake_temperature": 8.688,
       "intake_estimated": true,
       "mode": "manual",
