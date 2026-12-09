@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T18:27:19+09:00",
+  "updated_at": "2026-12-09T18:27:29+09:00",
   "device": {
     "applied_config_version": 15,
     "started_at": "2026-12-06T01:28:04+09:00",
@@ -14,15 +14,15 @@
   "air_temperature": 9.1,
   "units": {
     "A": {
-      "temperature": 16.5,
-      "intake_temperature": 8.125,
+      "temperature": 16.687,
+      "intake_temperature": 8.188,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "B": {
-      "temperature": 31.875,
+      "temperature": 32.125,
       "intake_temperature": 8.812,
       "intake_estimated": true,
       "mode": "manual",
@@ -30,15 +30,15 @@
       "sensor_ok": true
     },
     "C": {
-      "temperature": 19.75,
-      "intake_temperature": 9.0,
+      "temperature": 20.0,
+      "intake_temperature": 8.938,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "D": {
-      "temperature": 23.625,
+      "temperature": 23.562,
       "intake_temperature": 7.938,
       "intake_estimated": true,
       "mode": "manual",
@@ -46,7 +46,7 @@
       "sensor_ok": true
     },
     "E": {
-      "temperature": 24.812,
+      "temperature": 24.937,
       "intake_temperature": 7.938,
       "intake_estimated": true,
       "mode": "manual",
@@ -54,7 +54,7 @@
       "sensor_ok": true
     },
     "F": {
-      "temperature": 36.687,
+      "temperature": 36.562,
       "intake_temperature": 7.938,
       "intake_estimated": true,
       "mode": "manual",
@@ -62,15 +62,15 @@
       "sensor_ok": true
     },
     "G": {
-      "temperature": 30.75,
-      "intake_temperature": 8.938,
+      "temperature": 29.562,
+      "intake_temperature": 8.875,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "H": {
-      "temperature": 32.687,
+      "temperature": 31.125,
       "intake_temperature": 7.938,
       "intake_estimated": true,
       "mode": "manual",
