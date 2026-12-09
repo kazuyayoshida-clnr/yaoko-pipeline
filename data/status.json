@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T17:49:22+09:00",
+  "updated_at": "2026-12-09T17:49:32+09:00",
   "device": {
     "applied_config_version": 15,
     "started_at": "2026-12-06T01:28:04+09:00",
@@ -14,7 +14,7 @@
   "air_temperature": 9.2,
   "units": {
     "A": {
-      "temperature": 13.937,
+      "temperature": 14.062,
       "intake_temperature": 8.875,
       "intake_estimated": true,
       "mode": "manual",
@@ -22,23 +22,23 @@
       "sensor_ok": true
     },
     "B": {
-      "temperature": 35.875,
-      "intake_temperature": 9.0,
+      "temperature": 36.187,
+      "intake_temperature": 9.062,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "C": {
-      "temperature": 28.687,
-      "intake_temperature": 8.312,
+      "temperature": 28.875,
+      "intake_temperature": 8.25,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "D": {
-      "temperature": 29.75,
+      "temperature": 30.125,
       "intake_temperature": 8.0,
       "intake_estimated": true,
       "mode": "manual",
@@ -46,15 +46,15 @@
       "sensor_ok": true
     },
     "E": {
-      "temperature": 25.0,
-      "intake_temperature": 8.125,
+      "temperature": 25.125,
+      "intake_temperature": 8.188,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "F": {
-      "temperature": 35.562,
+      "temperature": 35.187,
       "intake_temperature": 8.0,
       "intake_estimated": true,
       "mode": "manual",
@@ -62,7 +62,7 @@
       "sensor_ok": true
     },
     "G": {
-      "temperature": 26.5,
+      "temperature": 26.25,
       "intake_temperature": 9.438,
       "intake_estimated": true,
       "mode": "manual",
@@ -70,7 +70,7 @@
       "sensor_ok": true
     },
     "H": {
-      "temperature": 28.0,
+      "temperature": 27.625,
       "intake_temperature": 8.25,
       "intake_estimated": true,
       "mode": "manual",
