@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-09T15:14:17+09:00",
+  "updated_at": "2026-12-09T15:14:28+09:00",
   "device": {
     "applied_config_version": 15,
     "started_at": "2026-12-06T01:28:04+09:00",
-    "csv_last_record_at": "2026-12-09T15:13:19+09:00",
+    "csv_last_record_at": "2026-12-09T15:14:19+09:00",
     "data_push": {
       "last_attempt_at": "2026-12-09T14:35:39+09:00",
       "last_success_at": "2026-12-09T14:35:44+09:00",
@@ -14,23 +14,23 @@
   "air_temperature": 9.5,
   "units": {
     "A": {
-      "temperature": 15.0,
-      "intake_temperature": 9.125,
+      "temperature": 14.75,
+      "intake_temperature": 9.188,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "B": {
-      "temperature": 32.187,
-      "intake_temperature": 9.875,
+      "temperature": 33.125,
+      "intake_temperature": 9.812,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "C": {
-      "temperature": 21.812,
+      "temperature": 21.687,
       "intake_temperature": 9.375,
       "intake_estimated": true,
       "mode": "manual",
@@ -38,7 +38,7 @@
       "sensor_ok": true
     },
     "D": {
-      "temperature": 19.625,
+      "temperature": 19.375,
       "intake_temperature": 8.438,
       "intake_estimated": true,
       "mode": "manual",
@@ -46,7 +46,7 @@
       "sensor_ok": true
     },
     "E": {
-      "temperature": 18.187,
+      "temperature": 18.312,
       "intake_temperature": 9.0,
       "intake_estimated": true,
       "mode": "manual",
@@ -62,7 +62,7 @@
       "sensor_ok": true
     },
     "G": {
-      "temperature": 22.437,
+      "temperature": 22.375,
       "intake_temperature": 10.0,
       "intake_estimated": true,
       "mode": "manual",
@@ -70,7 +70,7 @@
       "sensor_ok": true
     },
     "H": {
-      "temperature": 24.625,
+      "temperature": 24.437,
       "intake_temperature": 9.375,
       "intake_estimated": true,
       "mode": "manual",
