@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T10:30:44+09:00",
+  "updated_at": "2026-12-09T10:30:54+09:00",
   "device": {
     "applied_config_version": 15,
     "started_at": "2026-12-06T01:28:04+09:00",
@@ -14,15 +14,15 @@
   "air_temperature": 10.0,
   "units": {
     "A": {
-      "temperature": 16.437,
-      "intake_temperature": 9.125,
+      "temperature": 16.25,
+      "intake_temperature": 9.188,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "B": {
-      "temperature": 33.5,
+      "temperature": 33.812,
       "intake_temperature": 9.812,
       "intake_estimated": true,
       "mode": "manual",
@@ -31,14 +31,14 @@
     },
     "C": {
       "temperature": 22.375,
-      "intake_temperature": 9.688,
+      "intake_temperature": 9.625,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "D": {
-      "temperature": 25.812,
+      "temperature": 25.625,
       "intake_temperature": 9.0,
       "intake_estimated": true,
       "mode": "manual",
@@ -46,7 +46,7 @@
       "sensor_ok": true
     },
     "E": {
-      "temperature": 22.062,
+      "temperature": 21.937,
       "intake_temperature": 9.125,
       "intake_estimated": true,
       "mode": "manual",
@@ -54,7 +54,7 @@
       "sensor_ok": true
     },
     "F": {
-      "temperature": 31.437,
+      "temperature": 31.5,
       "intake_temperature": 9.0,
       "intake_estimated": true,
       "mode": "manual",
@@ -62,7 +62,7 @@
       "sensor_ok": true
     },
     "G": {
-      "temperature": 24.625,
+      "temperature": 24.5,
       "intake_temperature": 10.438,
       "intake_estimated": true,
       "mode": "manual",
@@ -70,8 +70,8 @@
       "sensor_ok": true
     },
     "H": {
-      "temperature": 24.562,
-      "intake_temperature": 9.938,
+      "temperature": 24.937,
+      "intake_temperature": 10.0,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
