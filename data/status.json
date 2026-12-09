@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T13:06:31+09:00",
+  "updated_at": "2026-12-09T13:06:41+09:00",
   "device": {
     "applied_config_version": 15,
     "started_at": "2026-12-06T01:28:04+09:00",
@@ -14,32 +14,32 @@
   "air_temperature": 9.7,
   "units": {
     "A": {
-      "temperature": 20.25,
-      "intake_temperature": 9.0,
+      "temperature": 19.875,
+      "intake_temperature": 8.938,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "B": {
-      "temperature": 35.75,
-      "intake_temperature": 9.5,
-      "intake_estimated": true,
-      "mode": "manual",
-      "relay_actual": "OFF",
-      "sensor_ok": true
-    },
-    "C": {
-      "temperature": 21.875,
+      "temperature": 35.625,
       "intake_temperature": 9.438,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
+    "C": {
+      "temperature": 22.25,
+      "intake_temperature": 9.375,
+      "intake_estimated": true,
+      "mode": "manual",
+      "relay_actual": "OFF",
+      "sensor_ok": true
+    },
     "D": {
-      "temperature": 18.875,
-      "intake_temperature": 8.625,
+      "temperature": 19.125,
+      "intake_temperature": 8.688,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
@@ -54,7 +54,7 @@
       "sensor_ok": true
     },
     "F": {
-      "temperature": 29.75,
+      "temperature": 30.062,
       "intake_temperature": 8.5,
       "intake_estimated": true,
       "mode": "manual",
@@ -62,8 +62,8 @@
       "sensor_ok": true
     },
     "G": {
-      "temperature": 23.5,
-      "intake_temperature": 10.438,
+      "temperature": 23.437,
+      "intake_temperature": 10.312,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
@@ -71,7 +71,7 @@
     },
     "H": {
       "temperature": 25.125,
-      "intake_temperature": 9.688,
+      "intake_temperature": 9.625,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
