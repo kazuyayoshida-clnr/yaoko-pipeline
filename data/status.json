@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T14:17:37+09:00",
+  "updated_at": "2026-12-11T14:17:47+09:00",
   "device": {
     "applied_config_version": 17,
     "started_at": "2026-12-06T01:28:04+09:00",
@@ -15,38 +15,38 @@
   "units": {
     "A": {
       "temperature": 15.062,
-      "intake_temperature": 11.812,
-      "intake_estimated": true,
-      "mode": "manual",
-      "relay_actual": "OFF",
-      "sensor_ok": true
-    },
-    "B": {
-      "temperature": 40.437,
       "intake_temperature": 11.875,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
+    "B": {
+      "temperature": 40.375,
+      "intake_temperature": 11.938,
+      "intake_estimated": true,
+      "mode": "manual",
+      "relay_actual": "OFF",
+      "sensor_ok": true
+    },
     "C": {
-      "temperature": 22.312,
-      "intake_temperature": 12.188,
+      "temperature": 22.562,
+      "intake_temperature": 12.25,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "D": {
-      "temperature": 28.187,
-      "intake_temperature": 10.75,
+      "temperature": 28.875,
+      "intake_temperature": 10.688,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
       "sensor_ok": true
     },
     "E": {
-      "temperature": 23.187,
+      "temperature": 22.875,
       "intake_temperature": 11.312,
       "intake_estimated": true,
       "mode": "manual",
@@ -54,8 +54,8 @@
       "sensor_ok": true
     },
     "F": {
-      "temperature": 34.375,
-      "intake_temperature": 10.75,
+      "temperature": 34.75,
+      "intake_temperature": 10.688,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
@@ -70,8 +70,8 @@
       "sensor_ok": true
     },
     "H": {
-      "temperature": 27.562,
-      "intake_temperature": 12.0,
+      "temperature": 27.687,
+      "intake_temperature": 11.938,
       "intake_estimated": true,
       "mode": "manual",
       "relay_actual": "OFF",
